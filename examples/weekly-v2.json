@@ -1,0 +1,220 @@
+{
+  "schema_version": 2,
+  "mode": "weekly",
+  "date": "2026-12-20",
+  "period": {
+    "start": "2026-12-14",
+    "end": "2026-12-20"
+  },
+  "title": "每周趋势与判断｜12-14 至 12-20",
+  "editor_note": "这一周最值得连起来看的变化有四条：Anthropic 明确收紧外部用户的大模型预训练研究能力，引发开源社区用排他许可证反制；OpenAI 与 DeepSeek 推进桌面自主操作，同期 Mistral 与谷歌把推理成本继续往下压；上游显存锁单、海外电网投资与下游订阅限流并现，显示算力仍是硬约束；而在 AI 之外，Anna's Archive 公告停运、加拿大 C-22 隐私法案获御准成为法律与 iOS 零日漏洞公开，使数字公共空间的开放与安全边界承压。",
+  "threads": [
+    {
+      "id": "anthropic-safeguards-open-source-backlash",
+      "color": "indigo",
+      "title": "Anthropic 收紧外部模型研发能力，开源社区以排他许可证反制",
+      "scope": "AI 生态 · 开源治理",
+      "timeframe": "12-18 至 12-20",
+      "signal": "Anthropic 官方声明 · GitHub MITNC 仓库 · HN 三帖合计 6,538 赞",
+      "lead": "Anthropic 宣布从下一代 Opus 起限制外部用户开展大模型预训练研究，两天内开发者推出专门排除它的 MITNC-1.0 许可证。",
+      "story": "12 月 18 日，Anthropic 联创 Sam McCandlish 宣布，从下一代 Opus 起将限制外部用户用 Claude 做大模型预训练研究，并放缓公开模型的 LLM 研发能力增长，使其不显著超过 Opus 5.5；普通编程与非 LLM 任务不在目标内，但拦截可能误伤，内部模型在独立安全管控下仍保留研发用途。\n\n社区迅速反弹：GitHub 出现保留 MIT 条款但单列排除 Anthropic 的 MITNC-1.0，HN 上相关讨论、科研自由争议与 Opus 5.5 生物学拒答帖（未独立复现）合计获 6,538 赞。",
+      "assessment": "过去开源社区默认宽松协议对所有商业模型厂商保持中立。当头部实验室把对外能力上限制度化，开源许可本身开始被部分开发者用作表态与反制工具，厂商与社区之间的信任摩擦正在显性化。",
+      "counterpoint": "MITNC-1.0 并非 OSI 认证的标准开源许可证，法律执行力与大型项目采纳度尚无证据；同周 Anthropic 也开源了形式化验证语言 Rattle，企业采购方是否受社区情绪影响仍待观察。",
+      "terms": ["MITNC"],
+      "sources": [
+        {
+          "label": "Anthropic 官方声明",
+          "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research"
+        },
+        {
+          "label": "MITNC-1.0 仓库",
+          "url": "https://github.com/the-shop/mitnc"
+        },
+        {
+          "label": "Rattle 开源仓库",
+          "url": "https://github.com/anthropics/rattle"
+        },
+        {
+          "label": "HN · Opus 5.5 讨论",
+          "url": "https://news.ycombinator.com/item?id=50968353"
+        }
+      ]
+    },
+    {
+      "id": "computer-use-and-inference-efficiency-week",
+      "color": "purple",
+      "title": "桌面操控提速与低耗模型并行推进，代理可用门槛同步下移",
+      "scope": "科技与产品 · 模型 / 交互",
+      "timeframe": "12-14 至 12-19",
+      "signal": "OpenAI / DeepSeek / Mistral / Google 六天密集发布",
+      "lead": "本周两条技术线并行落地：OpenAI 与 DeepSeek 发力直接操作电脑，Mistral 与谷歌则大幅压低单次推理与部署成本。",
+      "story": "桌面执行线上，OpenAI 于 12 月 14 日推出基于 GPT-6 的桌面操控界面 Skydive（18 日扩至 Windows），称速度较其既有电脑能力快 10 倍以上，支持语音下令、屏幕标注和随时改向；同日 DeepSeek-V4.1-Flash-1214 强化并行工具调用与自主操作电脑，在 OSWorld V2.1 无网 82 题子集得 83.3 分。\n\n效率线上，12 月 17 日 Mistral 联合英伟达发布开放权重模型 Mistral 5 Nano（95B 总参 / 7B 激活，单卡 Hopper 可跑）与 Flash；美西 18 日（北京时间 19 日），谷歌推出 Gemini Helium，称追平前代最高分且输出词元省逾四成。",
+      "assessment": "电脑操作代理过去难以进入日常，核心卡点是速度慢且单步推理贵。桌面交互提速与高性价比模型在同一周推进，降低了长程代理的试用门槛，竞争焦点进一步从榜单峰值转向任务耗时与单位成本。",
+      "counterpoint": "执行变快不等于用户愿意交出整台电脑的系统权限。目前桌面操控速度与基准分数均主要来自厂商自测，复杂多窗口环境下的误点击率、隐私边界与权限追责，仍缺大规模独立实测验证。",
+      "terms": ["OSWorld"],
+      "sources": [
+        {
+          "label": "OpenAI Skydive",
+          "url": "https://openai.com/index/meet-skydive/"
+        },
+        {
+          "label": "DeepSeek-V4.1-Flash 更新",
+          "url": "https://api-docs.deepseek.com/zh-cn/updates/"
+        },
+        {
+          "label": "Mistral 5 官方博客",
+          "url": "https://mistral.ai/news/mistral-5/"
+        },
+        {
+          "label": "Google Gemini Helium",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+        }
+      ]
+    },
+    {
+      "id": "compute-supply-hbm-power-quotas",
+      "color": "orange",
+      "title": "显存售罄、跨国电网投入与产品限流并现，算力仍是硬约束",
+      "scope": "AI 基建 · 芯片与能源",
+      "timeframe": "12-17 至 12-19",
+      "signal": "美光财报 / MIT 年度十图 / KBS 韩国供电报道 / 腾讯 WorkBuddy",
+      "lead": "从上游高带宽内存提前锁单、跨国能源投资到下游产品按订阅分级，多条独立线索同时指向算力与配套供给偏紧。",
+      "story": "12 月 17 日，《麻省理工科技评论》年度十图回顾称，2020 年以来前沿模型训练算力年用量约按每年五倍增长，高质量公开训练数据同步趋紧。18 日，美光在 FY2027 Q1 财报（营收 636.1 亿美元，毛利率 86.7%）电话会上确认，2027 日历年 HBM 产能已全部售罄，价格与供应量均已敲定，部分长约延至 2031 年。\n\n能源与应用侧也有供给偏紧信号：KBS 报道韩国批准向得州 AI 数据中心燃气电厂项目追加汇款 76 亿美元；腾讯 WorkBuddy 接入 Qwen4-Max 时因资源紧张优先向订阅用户开放。",
+      "assessment": "这几件事分属存储、电力与产品配额，彼此并无直接因果，但共同说明 AI 扩张的物理门槛已从单芯片延伸到显存产能与电网基建。对创业团队而言，做产品测算时不能把推理资源当作无限且持续廉价的水电。",
+      "counterpoint": "美光售罄的是高端 HBM 产能，腾讯限流也仅反映单一产品上线初期的配额安排，不能据此断言全行业免费推理额度必然持续收窄；中小尺寸开源模型与端侧部署正为轻负载场景提供替代路径。",
+      "terms": ["HBM"],
+      "sources": [
+        {
+          "label": "MIT 科技评论年度十图",
+          "url": "https://www.technologyreview.com/2026/12/17/1153367/charts-ai-2026/"
+        },
+        {
+          "label": "财联社 · 美光 FY2027 Q1 财报",
+          "url": "https://www.cls.cn/detail/2565539"
+        },
+        {
+          "label": "KBS · 韩国 76 亿美元得州供电",
+          "url": "https://world.kbs.co.kr/service/news_view.htm?Seq_Code=91599&lang=c"
+        },
+        {
+          "label": "36氪 · 腾讯 WorkBuddy 接入千问",
+          "url": "https://36kr.com/newsflashes/4118772085903360?f=rss"
+        }
+      ]
+    },
+    {
+      "id": "open-knowledge-privacy-and-device-security",
+      "color": "blue",
+      "title": "影子图书馆停运、加拿大监控法案获御准与 iOS 零日公开，数字边界收紧",
+      "scope": "互联网治理 · 隐私与安全",
+      "timeframe": "12-16 至 12-20",
+      "signal": "Anna's Archive 居所采 HN 样本首位（4,023 赞）· C-22 御准 · Hotd0g",
+      "lead": "大型知识索引站称疑似遭遇执法难以续运，加拿大 C-22 法案获御准成为法律，同期 iOS 沙箱逃逸零日公开，开放获取与设备隐私双双承压。",
+      "story": "影子图书馆索引站 Anna's Archive 在主页公告称，疑似遭遇执法行动致团队被锁在服务器与捐款通道外，大概率终止运营，仅称多数数据已有志愿者和少数机构备份；该帖居本周所采 HN 样本首位（4,023 赞），并引发种子群备份行动。\n\n隐私与端侧安全同样承压：加拿大《合法访问法》（Bill C-22）于 12 月 16 日获御准成为法律（主要条款按第 40 条于 180 天后生效），OpenMedia 批评其扩大数据留存与保密令权限。同期研究员因未获苹果回应公开 iOS 15.0 至 27.3 RC 沙箱逃逸零日 Hotd0g（披露时尚未修补，HN 2,527 赞）。",
+      "assessment": "无论是个人研究者依赖的公开资料索引，还是普通用户信赖的手机系统隔离与网络通信隐私，本周都在执法、立法与技术漏洞三个层面同时暴露脆弱性。重要资料的本地留存与多副本归档，价值正在上升。",
+      "counterpoint": "Anna's Archive 尚未披露执法主体与最终法律结果，其分布式数据镜像仍可能以其他形式留存；C-22 法案主要条款要到御准 180 天后才正式生效，实际执行范围也有待后续司法审查与合规细则。",
+      "terms": ["Anna's Archive"],
+      "sources": [
+        {
+          "label": "Anna's Archive 主页公告",
+          "url": "https://annas-archive.gl/"
+        },
+        {
+          "label": "加拿大议会 · Bill C-22 立法状态",
+          "url": "https://www.parl.ca/legisinfo/en/bill/45-1/c-22"
+        },
+        {
+          "label": "OpenMedia · C-22 批评声明",
+          "url": "https://openmedia.org/press/item/bill-c-22s-passage-is-a-generational-mistake"
+        },
+        {
+          "label": "Hotd0g 零日技术说明",
+          "url": "https://github.com/lostfnm/hotd0g"
+        }
+      ]
+    }
+  ],
+  "discoveries": [
+    {
+      "event": "magnitude-distributed-local-inference",
+      "name": "Magnitude",
+      "title": "跨 GPU/内存/SSD 调度，让日常电脑跑动大型开源模型",
+      "source": "GitHub Trending 周榜",
+      "date": "2026-12-20",
+      "signal": "GitHub 周榜 #10 · 本周 +4,755★（总 23,259★ · 创建于 2026-06）",
+      "summary": "开源推理引擎把大模型拆分调度到 GPU、内存与 SSD 上，支持 Apple Silicon、NVIDIA、AMD、Intel 或纯 CPU，并一键接入 Codex、Hermes、OpenCode 等代理。",
+      "story": "该项目创建于今年 6 月，本周因开源高效模型热潮重新冲上 GitHub 周榜。它提供 macOS / Windows / Linux 桌面安装包，核心卖点是自动跨 GPU、系统内存与 SSD 分摊大模型权重，省去手动量化和配置后端的繁琐步骤，让开发者在既有个人电脑上直接对接主流本地代理工具。",
+      "so_what": "降低了本地跑大模型的配置门槛，但 Apple Silicon 采用统一内存架构，当模型体积超出单机可用内存而依赖 SSD 换页时，长上下文生成速度与发热表现仍缺独立第三方压测，实际体验值得先实测再决定是否替代云端 API。",
+      "try_it": "在常用 Mac 或 PC 上加载一个超出单机可用内存的开源模型，记录首字延迟与连续十轮对话后的真实吞吐。",
+      "url": "https://github.com/magnitudedev/magnitude",
+      "sources": [
+        {
+          "label": "GitHub 仓库",
+          "url": "https://github.com/magnitudedev/magnitude"
+        }
+      ]
+    },
+    {
+      "event": "context-mode-coding-agent-plugin",
+      "name": "Context Mode",
+      "title": "把冗长工具输出挡在编码代理上下文之外的本地插件",
+      "source": "GitHub Trending 周榜",
+      "date": "2026-12-20",
+      "signal": "GitHub 周榜 #7 · 本周 +5,515★（总 43,138★ · npm 130 万次下载 · 创建于 2026-02）",
+      "summary": "支持 11 款编码代理的永久免费本地插件，拦截文件读取、命令日志与网页抓取的长输出，避免上下文窗口迅速被噪音占满，且使用数据全部留在本地。",
+      "story": "该项目创建于今年 2 月，截至 12 月 20 日累计下载逾 130 万次并位居本周 GitHub 周榜前十。它通过在本地拦截并压缩工具长输出，减少长会话编码时的 token 消耗与上下文稀释；团队另提供独立账号与订阅制的托管服务 Context Mode Gateway，用于跨会话检索与共享记忆。",
+      "so_what": "切入的是非常具体的工程痛点——不换模型，先清理送进上下文的冗余日志。需要注意的是，压缩机制若误删关键报错堆栈，反而会拉长排查往返次数，适合在复杂构建排错任务中单独测验漏报率。",
+      "try_it": "在一次含数百行测试报错的仓库排障中，对比开启插件前后的 token 消耗和定位根因步数。",
+      "url": "https://github.com/mksglu/context-mode",
+      "sources": [
+        {
+          "label": "GitHub 仓库",
+          "url": "https://github.com/mksglu/context-mode"
+        }
+      ]
+    }
+  ],
+  "watchlist": [
+    {
+      "title": "纳斯达克 100 年度成分股调整于 12 月 21 日开盘前生效",
+      "detail": "纳斯达克 12 月上旬已按既定规则公布调整名单（纳入 Anthropic、通用汽车等 5 家，剔除 CoreWeave 等 5 家），关注周一正式生效后指数被动调仓带来的流动性变化。",
+      "url": "https://www.nasdaq.com/press-release/nasdaq-announces-annual-reconstitution-nasdaq-100-indexr-2026-12-12"
+    },
+    {
+      "title": "苹果对 Hotd0g iOS 沙箱逃逸零日漏洞的修补节奏",
+      "detail": "该漏洞在研究员公开披露时于 iOS 27.3 RC 仍可复现，关注苹果是否发布紧急安全更新及收紧 Shortcuts / FileProvider 权限。",
+      "url": "https://github.com/lostfnm/hotd0g"
+    },
+    {
+      "title": "OpenAI Skydive 与 DeepSeek-V4.1-Flash 桌面操控的独立第三方实测",
+      "detail": "脱离官方演示与基准后，关注两者在真实多窗口跨应用任务里的成功率、误操作风险与实际耗时。",
+      "url": "https://openai.com/index/meet-skydive/"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "MITNC",
+      "full_name": "MIT + No Claude License（MITNC-1.0）",
+      "one_liner": "在 MIT 宽松许可基础上单独排除 Anthropic 及其关联方、爬虫与训练管线的非 OSI 认证许可证。",
+      "url": "https://github.com/the-shop/mitnc"
+    },
+    {
+      "term": "OSWorld",
+      "full_name": "OSWorld 桌面操作评测基准",
+      "one_liner": "在真实操作系统与桌面软件环境中，测试 AI 代理端到端完成跨应用任务的公开评测基准。"
+    },
+    {
+      "term": "HBM",
+      "full_name": "High Bandwidth Memory（高带宽内存）",
+      "one_liner": "将多层内存芯片垂直堆叠并与 AI 芯片高速互联的特种显存，决定大模型训练与推理的数据吞吐上限。",
+      "url": "https://en.wikipedia.org/wiki/High_Bandwidth_Memory"
+    },
+    {
+      "term": "Anna's Archive",
+      "full_name": "安娜的档案（影子图书馆元搜索引擎）",
+      "one_liner": "大型非营利影子图书馆索引站，聚合多座数字图书与论文库目录，依靠志愿者与种子网络做分布式备份。",
+      "url": "https://annas-archive.gl/"
+    }
+  ],
+  "coverage_note": "覆盖说明：科技/AI 完整归档 4/7 天（12-17–12-20）+ 数据库摘要回填 1 天（12-16）；经济金融与国际政治为本周刚上线，仅覆盖 1/7 天（12-20）。GitHub 周榜与 HN 7 日高热为 12 月 21 日凌晨实时核查快照。"
+}

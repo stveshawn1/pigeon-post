@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>local.pigeon-post.gateway</string>
+	<key>EnvironmentVariables</key>
+	<dict>
+		<key>LANG</key>
+		<string>C.UTF-8</string>
+		<key>PYTHONUTF8</key>
+		<string>1</string>
+		<key>PIGEON_POST_CONFIG</key>
+		<string>/path/to/pigeon-post/config/config.json</string>
+	</dict>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/usr/bin/python3</string>
+		<string>-u</string>
+		<string>/path/to/pigeon-post/gateway/gateway.py</string>
+	</array>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>KeepAlive</key>
+	<true/>
+	<key>ProcessType</key>
+	<string>Background</string>
+	<key>ThrottleInterval</key>
+	<integer>10</integer>
+	<key>StandardOutPath</key>
+	<string>/tmp/pigeon-post-gateway-stdout.log</string>
+	<key>StandardErrorPath</key>
+	<string>/tmp/pigeon-post-gateway-stderr.log</string>
+</dict>
+</plist>

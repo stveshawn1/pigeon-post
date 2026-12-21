@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install package (editable, zero external deps)
+        run: pip install -e .
+
+      - name: Run unit tests
+        run: python -B -m unittest discover -s tests -v
+
+      - name: Verify offline demo & HTML/Card/DocxXML generation
+        run: |
+          pigeon-post demo ./output
+          test -s ./output/demo-all-channels.html
+          test -s ./output/demo-weekly-v2.html
+          test -s ./output/demo-card-daily.json
+          test -s ./output/demo-card-finance.json
+          test -s ./output/demo-card-geopolitics.json
+          test -s ./output/demo-card-weekly.json
+          test -s ./output/demo-feishu-doc.xml
+
+      - name: Compile-check all Python files
+        run: python -m py_compile pigeon_post/*.py gateway/gateway.py scripts/*.py tests/*.py

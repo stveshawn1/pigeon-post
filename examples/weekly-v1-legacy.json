@@ -1,0 +1,72 @@
+{
+  "date": "2026-12-17",
+  "title": "周观察样刊｜2026-12-17",
+  "subtitle": "两款产品，两个值得亲手验证的问题 · 点击展开详情",
+  "signals": [
+    {
+      "title": "说一句话，究竟能省几步？",
+      "evidence": "Sotto 把麦克风搬到手指上，Lumier 让人说完需求后还能逐层改视频。",
+      "question": "我的判断是，开口前怕尴尬，说完后怕改不动。你会先解决哪一步？"
+    },
+    {
+      "title": "谁会为多用几次付费？",
+      "evidence": "Sotto 按天给免费字数，Lumier 只送一次初始积分。",
+      "question": "一个鼓励天天用，一个让人先做出作品。免费额度用完后，用户还会回来吗？"
+    }
+  ],
+  "picks": [
+    {
+      "name": "Sotto",
+      "event": "sotto-ring-yc",
+      "highlight": "低声输入",
+      "meta": "YC 发帖 12/16 · 官方演示",
+      "summary": "按住戒指轻声说，松手，文字就落在 Mac 光标处。",
+      "who_uses": "创始人说，共享办公室的朋友用手机试过，只有写长提示词时才愿意掏手机。",
+      "need": "想在别人身边记下一闪而过的念头，又不想让邻座听见。",
+      "why_now": "创始人先做了手机原型。改成戒指，是在试着省掉每次掏手机的动作。",
+      "alternative": "手机贴近嘴边也能试。戒指随手可用，但要额外购买，还得愿意每天戴。",
+      "business": "团队在 YC 展示并引导官网下单。北美页面标价 159 美元，每天免费 2,000 词，Pro 每月 10 美元。",
+      "missing_evidence": "没有独立实测证明邻座听不清，也不知道买家一个月后还戴不戴。",
+      "takeaway": "你做信息工具时，可以先看一个人刷到好东西却没收藏的瞬间。是哪一步让他放弃了？",
+      "why_try": "先别买戒指。找朋友坐旁边，对手机低声说三句无关隐私的话，分别看转写对了几句、朋友听懂几句。",
+      "url": "https://www.ycombinator.com/launches/a4C-sotto-a-ring-you-whisper-to-claude-with",
+      "sources": [
+        {
+          "label": "创始人原帖",
+          "url": "https://www.ycombinator.com/launches/a4C-sotto-a-ring-you-whisper-to-claude-with"
+        },
+        {
+          "label": "官网与定价",
+          "url": "https://sottoring.com/"
+        }
+      ]
+    },
+    {
+      "name": "Lumier",
+      "event": "lumier-video-studio-yc",
+      "highlight": "局部修改",
+      "meta": "YC 发帖 12/15 · 北京时间",
+      "summary": "用对话起草视频，再回时间线单独修改某一层。",
+      "who_uses": "官网面向创作者、品牌和代理商。示例包括旅行短片和产品广告。",
+      "need": "第一次生成的画面有八成喜欢，最怕改剩下两成时把喜欢的也弄丢。",
+      "why_now": "团队把生成、对话修改和时间线放进同一个编辑器。它能否保住已满意的部分，值得单独测。",
+      "alternative": "过去可以先生成素材再导入剪辑软件。这里少一次搬运，但熟练用户要重新适应编辑器。",
+      "business": "官网用样片引导免费试做，一次送 100 积分。Creator 月付 19 美元，含每月 1,800 积分。",
+      "missing_evidence": "没查到独立的返工成本对比，也不清楚试用者有多少转为付费。",
+      "takeaway": "试着把你的早读做成可局部修改的内容。比如只要求创业融资部分多给反例，其他偏好保持原样。",
+      "why_try": "做一段旅行短片，再要求只换第二个镜头。检查音乐和其他镜头有没有变，记下消耗的积分。",
+      "url": "https://www.ycombinator.com/launches/Zqs-lumier-chat-any-idea-into-studio-quality-video",
+      "sources": [
+        {
+          "label": "创始人原帖",
+          "url": "https://www.ycombinator.com/launches/Zqs-lumier-chat-any-idea-into-studio-quality-video"
+        },
+        {
+          "label": "产品与套餐",
+          "url": "https://www.lumier.ai/"
+        }
+      ]
+    }
+  ],
+  "coverage_note": "12/17 样刊 · 仅抽查两项 YC 项目，未做全周扫描或亲测。价格来自官网。"
+}

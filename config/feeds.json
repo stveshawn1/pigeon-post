@@ -1,0 +1,45 @@
+{
+  "description": "Default public RSS/Atom feeds for out-of-the-box multi-channel news collection (no local yarr or TrendRadar required).",
+  "tech": [
+    {"name": "Latent Space · AI News", "family": "latentspace", "url": "https://www.latent.space/feed", "dedicated": true},
+    {"name": "Simon Willison", "family": "simonwillison", "url": "https://simonwillison.net/atom/everything/", "dedicated": true},
+    {"name": "Interconnects", "family": "interconnects", "url": "https://www.interconnects.ai/feed", "dedicated": true},
+    {"name": "BestBlogs", "family": "bestblogs", "url": "https://www.bestblogs.dev/feeds/rss/newsletter", "dedicated": true},
+    {"name": "TechCrunch · Startups", "family": "techcrunch", "url": "https://techcrunch.com/category/startups/feed/", "dedicated": true},
+    {"name": "Crunchbase News", "family": "crunchbase", "url": "https://news.crunchbase.com/feed/", "dedicated": true},
+    {"name": "Y Combinator Blog", "family": "yc_blog", "url": "https://www.ycombinator.com/blog/rss", "dedicated": true},
+    {"name": "36氪", "family": "36kr", "url": "https://www.36kr.com/feed", "dedicated": false},
+    {"name": "Product Hunt", "family": "producthunt", "url": "https://www.producthunt.com/feed", "dedicated": true},
+    {"name": "Show HN", "family": "hn", "url": "https://news.ycombinator.com/showrss", "dedicated": true},
+    {"name": "Hacker News", "family": "hn", "url": "https://news.ycombinator.com/rss", "dedicated": true},
+    {"name": "YC · Launch HN", "family": "hn", "url": "https://hnrss.org/launches", "dedicated": true},
+    {"name": "少数派", "family": "sspai", "url": "https://sspai.com/feed", "dedicated": false},
+    {"name": "爱范儿", "family": "ifanr", "url": "https://www.ifanr.com/feed", "dedicated": false},
+    {"name": "Hugging Face Blog", "family": "huggingface", "url": "https://huggingface.co/blog/feed.xml", "dedicated": true},
+    {"name": "OpenAI News", "family": "openai", "url": "https://openai.com/news/rss.xml", "dedicated": true},
+    {"name": "Google DeepMind Blog", "family": "deepmind", "url": "https://deepmind.google/blog/rss.xml", "dedicated": true},
+    {"name": "a16z · speedrun", "family": "a16z", "url": "https://speedrun.substack.com/feed", "dedicated": true},
+    {"name": "MIT Technology Review", "family": "mit_tr", "url": "https://www.technologyreview.com/feed/", "dedicated": true},
+    {"name": "Quanta Magazine", "family": "quanta", "url": "https://www.quantamagazine.org/feed/", "dedicated": true},
+    {"name": "GitHub Trending · Daily", "family": "github_trending", "url": "https://mshibanami.github.io/GitHubTrendingRSS/daily/all.xml", "dedicated": true},
+    {"name": "Agents Radar", "family": "agents_radar", "url": "https://duanyytop.github.io/agents-radar/feed.xml", "dedicated": true}
+  ],
+  "finance": [
+    {"name": "FT Markets", "family": "ft", "url": "https://www.ft.com/markets?format=rss", "dedicated": true},
+    {"name": "CNBC Top News", "family": "cnbc", "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100003114", "dedicated": false},
+    {"name": "CNBC Finance", "family": "cnbc", "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664", "dedicated": true},
+    {"name": "WSJ Markets", "family": "wsj", "url": "https://feeds.content.dowjones.io/public/rss/RSSMarketsMain", "dedicated": true},
+    {"name": "WSJ Economy", "family": "wsj", "url": "https://feeds.content.dowjones.io/public/rss/socialeconomyfeed", "dedicated": true},
+    {"name": "Economist Finance", "family": "economist", "url": "https://www.economist.com/finance-and-economics/rss.xml", "dedicated": true}
+  ],
+  "geopolitics": [
+    {"name": "BBC World", "family": "bbc", "url": "https://feeds.bbci.co.uk/news/world/rss.xml", "dedicated": true},
+    {"name": "Guardian World", "family": "guardian", "url": "https://www.theguardian.com/world/rss", "dedicated": true},
+    {"name": "FT World", "family": "ft", "url": "https://www.ft.com/world?format=rss", "dedicated": true},
+    {"name": "Al Jazeera", "family": "aljazeera", "url": "https://www.aljazeera.com/xml/rss/all.xml", "dedicated": true},
+    {"name": "Foreign Policy", "family": "foreignpolicy", "url": "https://foreignpolicy.com/feed/", "dedicated": true},
+    {"name": "NYT World", "family": "nyt", "url": "https://rss.nytimes.com/services/xml/rss/nyt/World.xml", "dedicated": true},
+    {"name": "SCMP World", "family": "scmp", "url": "https://www.scmp.com/rss/5/feed", "dedicated": true},
+    {"name": "Economist Intl", "family": "economist", "url": "https://www.economist.com/international/rss.xml", "dedicated": true}
+  ]
+}

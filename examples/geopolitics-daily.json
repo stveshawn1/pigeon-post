@@ -1,0 +1,183 @@
+{
+  "date": "2026-12-19",
+  "channel": "geopolitics",
+  "title": "国际政治与地缘早读（测试版）｜2026-12-19",
+  "header_template": "indigo",
+  "editor_note": "菲律宾弹劾罢免副总统莎拉重塑 2028 大选格局，日本大幅上调五年防卫预算，俄乌在刻赤大桥遇袭与停火试探间并行。",
+  "categories": {
+    "governance": [
+      {
+        "event": "philippines-sara-duterte-impeachment-conviction",
+        "title": "菲副总统莎拉遭弹劾罢免并终身禁政",
+        "highlight": "15票定罪",
+        "highlight_color": "blue",
+        "lead": "菲律宾参议院以 15 票裁定副总统莎拉·杜特尔特巨额财产来源不明罪成并终身禁任公职，莎拉表态服从裁决并呼吁支持者勿抗议。",
+        "source": "Al Jazeera · NYT · 澎湃新闻",
+        "date": "2026-12-18",
+        "signal": "4源共振 (Al Jazeera/NYT/凤凰网/澎湃)",
+        "story": "12 月 17 日，作为弹劾法庭履职的菲律宾参议院以 **15 名参议员赞成** 的投票结果，裁定副总统莎拉·杜特尔特「非法聚敛来源不明财产」罪名成立，正式解除其副总统职务并 **终身禁止其担任任何政府公职**。莎拉由此成为菲律宾历史上因弹劾去职的最高级别官员，其 2028 年竞选总统之路也被直接封死。\n\n此前由总统马科斯盟友主导的众议院于今年 5 月就四项指控弹劾莎拉，检方 10 月撤回其余三项、集中聚焦来源不明财产案；审理中途，参议院将定罪门槛由 16 票调整为 14 票（即出席参议员的三分之二）。12 月 18 日，莎拉在其家族大本营达沃市首次公开回应，承诺服从罢免结果并呼吁支持者切勿上街抗议以免损害国家，同时指责审判「遭到操纵」，未排除向最高法院申诉的可能。\n\n尽管其父、前总统罗德里戈·杜特尔特去年已被移交海牙国际刑事法院受审，杜特尔特家族在菲民间仍握有强劲基本盘，外界目光已转向其弟、现任达沃市长塞巴斯蒂安·杜特尔特。",
+        "so_what": "马科斯与杜特尔特两大家族决裂以莎拉出局暂告一段落，但审理中途调低定罪门槛令菲律宾弹劾制度公信力受损。若反杜特尔特阵营 2028 年无法推出统一候选人，杜特尔特家族仍可能借代理人重返权力中心。",
+        "terms": [
+          "菲律宾弹劾制度"
+        ],
+        "links": [
+          {
+            "label": "半岛电视台详报",
+            "url": "https://www.aljazeera.com/news/2026/12/19/philippines-ex-vp-duterte-accepts-removal-asks-followers-not-to-protest?traffic_source=rss"
+          },
+          {
+            "label": "纽约时报报道",
+            "url": "https://www.nytimes.com/2026/12/17/world/asia/philippines-sara-duterte-vice-president-impeachment-vote.html"
+          }
+        ]
+      },
+      {
+        "event": "uk-burnham-king-charles-house-of-lords",
+        "title": "英首相伯纳姆回应国王关切，坚持废除上议院",
+        "highlight": "王室罕见发声",
+        "highlight_color": "blue",
+        "lead": "白金汉宫罕见公开发声对废除英国上议院计划表达关切后，英首相安迪·伯纳姆回应称英国不能成为「博物馆国家」，不会动摇修宪方向。",
+        "source": "The Guardian · Financial Times · NYT",
+        "date": "2026-12-18",
+        "signal": "5源共振 (Guardian/FT/NYT/Al Jazeera/SCMP)",
+        "story": "12 月 18 日，英国首相安迪·伯纳姆公开回应白金汉宫前一天的罕见表态，强调政府虽会认真考量王室意见，但不会撤回在下次大选前废除英国上议院、改设选举产生之「各邦与地区参议院」的计划（该改革是其国家十年规划的一部分）。\n\n白金汉宫在周四声明中流露明显担忧，称王室官员正与内阁大臣沟通「实际操作细节」，以维护上议院积累的「经验与立法审查功能」。伯纳姆周五接受英国广播公司采访时反击称，**英国不能沦为「博物馆国家」**，一味看重传统仪典却忽视修复公众对政治的信任；他同时指出，废除上议院早已写入工党 **2024 年竞选纲领**，而现行上议院在各地区代表性上严重失衡。\n\n伦敦大学皇家霍洛威学院宪法学者克雷格·普雷斯科特等专家指出，英国不成文宪法虽赋予君主「被咨询、鼓励与警告」的特权，但历来只在私下沟通，此次公开表态极为罕见；另有学者认为首相府仅在公布前数日才通知王室，压缩了私下协商空间。",
+        "so_what": "白金汉宫公开就议会改革表态触碰了英国君主立宪的敏感默契。伯纳姆把废除终身贵族院与地方公平代表捆绑，短期有助于凝聚工党改革派支持，但如何在下届大选前啃下立法与王室协调两块硬骨头仍是难题。",
+        "terms": [
+          "英国上议院"
+        ],
+        "links": [
+          {
+            "label": "卫报详报",
+            "url": "https://www.theguardian.com/politics/2026/dec/18/andy-burnham-plan-to-abolish-lords-charles-intervention"
+          },
+          {
+            "label": "FT 报道",
+            "url": "https://www.ft.com/content/82152eaf-9cab-48fd-8941-088f99742fec?syn-25a6b1a6=1"
+          }
+        ]
+      }
+    ],
+    "security": [
+      {
+        "event": "ukraine-kerch-bridge-strike-ceasefire",
+        "title": "乌军再袭克里米亚刻赤大桥，泽连斯基促延停火",
+        "highlight": "铁路一度停运",
+        "highlight_color": "red",
+        "lead": "乌克兰无人机再次袭击连接俄本土与克里米亚的刻赤大桥并致铁路停运数小时，同期泽连斯基敦促特朗普将圣诞新年停火延至明年 1 月 8 日之后。",
+        "source": "SCMP/AP · The Guardian · BBC",
+        "date": "2026-12-18",
+        "signal": "4源共振 (BBC/Guardian/SCMP/凤凰网)",
+        "story": "12 月 18 日，乌克兰再次对横跨刻赤海峡、连接俄罗斯本土与克里米亚半岛的 19 公里刻赤大桥发动无人机空袭，导致桥面铁路交通被迫中断数小时。此前一个月，乌军同类打击曾摧毁大桥平行的公路桥段。\n\n俄罗斯副总理马拉特·胡斯努林现场勘察后向俄国家电视台表示，**桥梁结构未受致命损伤**，虽仍存风险但可维持通行；克里米亚客运铁路运营商随后在周五晚些时候宣布列车恢复运行，乌克兰官方暂未就袭击直接置评。\n\n战场交火与外交停火试探同步推进。经美国斡旋数月后，俄乌原计划在即将到来的圣诞与新年假期实施短暂休战。乌克兰总统泽连斯基周五透露，他已向美国总统特朗普提出，希望将停火期限延长至 **2027 年 1 月 8 日以后**，并提议节后在阿布扎比举行新一轮美方斡旋下的俄乌谈判。",
+        "so_what": "在节日停火窗口开启前再度打击具象象征意义与后勤价值的刻赤大桥，显示基辅仍试图以纵深打击维持谈判筹码。不过铁路数小时内即恢复通行，也说明停火能否延长更取决于美方对俄施压与阿布扎比续谈条件。",
+        "terms": [
+          "刻赤大桥"
+        ],
+        "links": [
+          {
+            "label": "南华早报/美联社原文",
+            "url": "https://www.scmp.com/news/world/russia-central-asia/article/3378677/ukraine-hits-crimeas-kerch-bridge-again-zelensky-urges-extended-ceasefire"
+          },
+          {
+            "label": "卫报报道",
+            "url": "https://www.theguardian.com/world/2026/dec/18/ukraine-fresh-drone-strike-kerch-bridge-annexed-crimea-russia"
+          }
+        ]
+      }
+    ],
+    "diplomacy": [
+      {
+        "event": "japan-three-security-documents-2026",
+        "title": "日本通过新版安保三文件，五年防卫费增 54%",
+        "highlight": "防卫费占GDP 3%",
+        "highlight_color": "indigo",
+        "lead": "日本高市早苗政府批准新版安保三文件，未来五年防卫预算增至 4100 亿美元并在 2031 年达 GDP 3%，中国外交部提出严正交涉。",
+        "source": "Foreign Policy · 澎湃新闻/央视新闻",
+        "date": "2026-12-18",
+        "signal": "2源共振 (Foreign Policy/澎湃新闻)",
+        "story": "12 月 18 日，日本首相高市早苗领导的政府正式通过新版安保三文件（《国家安全保障战略》《国家防卫战略》《防卫力整备计划》），系日本四年来首次修订顶层防务战略，明确提出为应对潜在长期地区冲突做准备。\n\n新版方案将未来五年防卫预算大幅上调 **54% 至创纪录的 4,100 亿美元**，计划在 2031 年将防卫相关经费占 GDP 比例由目前不足 2% 推高至 **3%**（美国国防部长皮特·赫格塞思 12 月 5 日曾施压日本向 3.5% 看齐）。新增投入重点流向无人机作战与人工智能，允许冲突期间将民用产线转作军用，并设定 2028 年前决定是否采购日本首艘核动力潜艇。\n\n由于文件继续将中国定性为「最大战略挑战」，中国外交部发言人当晚强烈反对并向日方提出严正交涉，批评此举严重背离「专守防卫」原则、严重违背国际义务、严重挑战战后国际秩序并严重威胁地区和平稳定。",
+        "so_what": "从 2% 跃升至 3% 并把民用产线动员与核潜艇选项写进时间表，日本正以「应对长期战」彻底改写战后防务天花板。此举虽回应了华盛顿分摊军费的施压，却势必推高中日战略摩擦与东亚军备螺旋。",
+        "terms": [
+          "安保三文件"
+        ],
+        "links": [
+          {
+            "label": "Foreign Policy 详报",
+            "url": "https://foreignpolicy.com/2026/12/18/japan-national-security-defense-strategy-military-spending-takaichi/"
+          },
+          {
+            "label": "中国外交部答记者问（澎湃）",
+            "url": "https://www.thepaper.cn/newsDetail_forward_34734069"
+          }
+        ]
+      }
+    ]
+  },
+  "quick_signals": [
+    {
+      "event": "trump-south-korea-troops-trade-deficit",
+      "status": "已核原件",
+      "subject": "美韩驻军与贸易",
+      "text": "英国卫报报道特朗普在海湖庄园警告韩国总统李在明，若不缩减对美贸易逆差或撤出约 2.85 万名驻韩美军。",
+      "url": "https://www.theguardian.com/world/2026/dec/19/trump-tells-south-korean-president-us-troops-will-be-pulled-unless-trade-deficit-reduced"
+    },
+    {
+      "event": "germany-bundesrat-afd-ban-commission",
+      "status": "已核原件",
+      "subject": "德国评估禁选择党",
+      "text": "英国广播公司报道德国 16 州中 12 州支持联邦参议院设工作组，于 2027 年 11 月前评估取缔选择党法律依据。",
+      "url": "https://www.bbc.co.uk/news/articles/cm7022219kl4o"
+    },
+    {
+      "event": "ukraine-pentagon-f16-patriot-request",
+      "status": "已核原件",
+      "subject": "乌克兰求购 F-16",
+      "text": "外交政策杂志报道乌克兰驻美代办称近三周已向美国国防部提出采购新型 F-16 战机及爱国者导弹生产许可请求。",
+      "url": "https://foreignpolicy.com/2026/12/18/ukraine-weapons-f-16-pentagon-defense-approval-denys-sienik/"
+    },
+    {
+      "event": "ukraine-ex-army-chief-uk-ambassador-resigns",
+      "status": "快讯/未核原件",
+      "subject": "乌驻英大使辞职",
+      "text": "英国金融时报称乌克兰前武装部队总司令辞去驻英大使职务，再度引发外界关注其与泽连斯基的关系。",
+      "url": "https://www.ft.com/content/6b29389c-6b87-438e-8912-27717c443319?syn-25a6b1a6=1"
+    },
+    {
+      "event": "lebanon-hezbollah-beirut-clashes",
+      "status": "快讯/未核原件",
+      "subject": "黎巴嫩真主党冲突",
+      "text": "纽约时报称真主党虽处近一代最弱时期，但支持者连夜冲突仍致黎巴嫩首都贝鲁特停摆，考验政府强硬立场。",
+      "url": "https://www.nytimes.com/2026/12/18/world/middleeast/lebanon-hezbollah.html"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "安保三文件",
+      "full_name": "日本《国家安全保障战略》等三份顶层防务文件",
+      "one_liner": "日本统筹外交与国防规划的最高纲领组合，由国家安全保障战略、国家防卫战略与防卫力整备计划构成。",
+      "in_context": "高市早苗政府四年来首次修订安保三文件，将 2031 年防卫费目标提至 GDP 3% 并纳入核潜艇评估期限。",
+      "url": "https://ja.wikipedia.org/wiki/%E5%9B%BD%E5%AE%B6%E5%AE%89%E5%85%A8%E4%BF%9D%E9%9A%9C%E6%88%A6%E7%95%A5"
+    },
+    {
+      "term": "刻赤大桥",
+      "full_name": "Crimean Bridge · 克里米亚大桥",
+      "one_liner": "俄罗斯 2014 年吞并克里米亚后修建的 19 公里公铁两用跨海大桥，是连接俄本土与半岛的核心补给动脉。",
+      "in_context": "乌军上月击毁并行公路段后再次空袭铁路桥，迫使通往克里米亚的列车短暂停运。",
+      "url": "https://en.wikipedia.org/wiki/Crimean_Bridge"
+    },
+    {
+      "term": "英国上议院",
+      "full_name": "House of Lords · 英国议会贵族院",
+      "one_liner": "英国议会非民选上院，成员以任命的终身贵族为主，有权审议、修订并延缓下议院通过的法案。",
+      "in_context": "英首相伯纳姆拟在下届大选前用民选地区参议院取而代之，引来白金汉宫罕见公开发声表达关切。",
+      "url": "https://en.wikipedia.org/wiki/House_of_Lords"
+    },
+    {
+      "term": "菲律宾弹劾制度",
+      "full_name": "Impeachment in the Philippines",
+      "one_liner": "由菲律宾众议院发起弹劾指控、参议院组成弹劾法庭审理表决的宪政追责程序，定罪即可罢免并禁任公职。",
+      "in_context": "参议院审理中途将定罪票数门槛从 16 票降至 14 票，最终以 15 票罢免副总统莎拉·杜特尔特并终身禁政。",
+      "url": "https://en.wikipedia.org/wiki/Impeachment_in_the_Philippines"
+    }
+  ],
+  "coverage_note": "覆盖 BBC、Guardian、Al Jazeera、Foreign Policy、SCMP、NYT、FT 与澎湃新闻；FT/NYT 付费墙条目严格按摘要降级速览。"
+}

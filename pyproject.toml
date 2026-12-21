@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pigeon-post"
+version = "1.0.0"
+description = "Multi-source news intelligence pipeline with deterministic ranking, evidence verification, persistent glossary dedup, and multi-channel Feishu Card 2.0 / DocxXML / Interactive HTML delivery."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+authors = [
+  {name = "stveshawn1"}
+]
+keywords = ["feishu", "lark", "news", "rss", "ai-agent", "briefing", "automation", "card"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Communications :: Chat",
+  "Topic :: Internet :: WWW/HTTP :: Indexing/Search",
+]
+dependencies = []
+
+[project.optional-dependencies]
+html = ["lxml>=5.0"]
+dev = ["pytest>=8.0", "ruff>=0.6"]
+
+[project.scripts]
+pigeon-post = "pigeon_post.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/stveshawn1/pigeon-post"
+Repository = "https://github.com/stveshawn1/pigeon-post"
+Issues = "https://github.com/stveshawn1/pigeon-post/issues"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["pigeon_post*"]

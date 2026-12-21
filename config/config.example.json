@@ -1,0 +1,33 @@
+{
+  "feishu": {
+    "app_id": "cli_your_feishu_app_id",
+    "chat_id": "oc_your_p2p_chat_id",
+    "owner_open_id": "ou_your_owner_open_id",
+    "bot_name": "Daily Brief Bot",
+    "cli_config_dir": "~/.config/pigeon-post",
+    "lark_cli": ""
+  },
+  "paths": {
+    "data_dir": "./data",
+    "history_db": "./data/reading.sqlite3",
+    "brief_archive_dir": "./data/briefs",
+    "feeds_file": "./config/feeds.json"
+  },
+  "sources": {
+    "yarr_db": "",
+    "trendradar_dir": ""
+  },
+  "network": {
+    "proxy_url": ""
+  },
+  "schedule": {
+    "timezone": "Asia/Shanghai"
+  },
+  "gateway": {
+    "workspace_dir": ".",
+    "default_engine": "auto",
+    "default_perm_mode": "readonly",
+    "primary_cmd": "",
+    "fallback_cmd": ""
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "name": "ai-capabilities-daily-sources",
+  "updated_at": "2026-12-21",
+  "purpose": "Stable, machine-readable, live-verified sources tracking what the latest AI can actually DO (new modalities, interactive UX, scientific discovery, reproducible open-source demos, practitioner benchmarks). Excludes funding PR, corporate gossip, and unverified hype.",
+  "tiers": [
+    {
+      "tier": "L1_official_labs",
+      "label": "一线实验室官方能力与技术博客（一手能力边界）",
+      "sources": [
+        {
+          "name": "OpenAI News RSS",
+          "kind": "rss",
+          "url": "https://openai.com/news/rss.xml",
+          "verified_2026_12_21": true,
+          "focus": "新交互范式（Intelligent UI、Skydive、GPT-Live）、真实工程架构与案例"
+        },
+        {
+          "name": "Google DeepMind Blog RSS",
+          "kind": "rss",
+          "url": "https://deepmind.google/blog/rss.xml",
+          "verified_2026_12_21": true,
+          "focus": "多模态创作（Lyria 4 音乐共创）、全双工交互（Gemini Live）、科研与安全能力"
+        },
+        {
+          "name": "Google AI Blog RSS",
+          "kind": "rss",
+          "url": "https://blog.google/technology/ai/rss/",
+          "verified_2026_12_21": true,
+          "focus": "产品级能力落地、艺术家/创作者共创工具、垂类开放模型（EmbeddingGemma 等）"
+        },
+        {
+          "name": "Anthropic News RSS (community mirror)",
+          "kind": "rss",
+          "url": "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_news.xml",
+          "verified_2026_12_21": true,
+          "focus": "科研发现（Claude Conjectures）、模型能力与安全边界变化"
+        },
+        {
+          "name": "Anthropic Engineering RSS (community mirror)",
+          "kind": "rss",
+          "url": "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_engineering.xml",
+          "verified_2026_12_21": true,
+          "focus": "Agent 记忆、评测与工程落地实践"
+        }
+      ]
+    },
+    {
+      "tier": "L2_live_demos_and_open_source",
+      "label": "可复现开源 Demo、模型与工具生态（能直接跑起来验证）",
+      "sources": [
+        {
+          "name": "Hugging Face Blog RSS",
+          "kind": "rss",
+          "url": "https://huggingface.co/blog/feed.xml",
+          "verified_2026_12_21": true,
+          "focus": "视觉指向/分割（Molmo 3）、高效微调与推理适配器、语音识别实操教程"
+        },
+        {
+          "name": "Hugging Face Trending Spaces API",
+          "kind": "json_api",
+          "url": "https://huggingface.co/api/spaces?sort=trendingScore&direction=-1&limit=20",
+          "verified_2026_12_21": true,
+          "focus": "当下最热的在线可玩多模态/3D/视频/Agent 交互 Demo 与评测榜"
+        },
+        {
+          "name": "Hugging Face Daily Papers API",
+          "kind": "json_api",
+          "url": "https://huggingface.co/api/daily_papers?limit=15",
+          "verified_2026_12_21": true,
+          "focus": "社区投票筛出的新能力论文（流式 3D 重建、图像思考推理、Agentic RL 等）"
+        },
+        {
+          "name": "Hacker News Show HN API (Algolia)",
+          "kind": "json_api",
+          "url": "https://hn.algolia.com/api/v1/search?tags=show_hn&numericFilters=points>=80&hitsPerPage=25",
+          "verified_2026_12_21": true,
+          "focus": "一线开发者做出的新奇、可试玩、高热真实作品（自带社区质疑与反例评论）"
+        },
+        {
+          "name": "GitHub Trending (Daily & Weekly)",
+          "kind": "html",
+          "url": "https://github.com/trending?since=daily",
+          "verified_2026_12_21": true,
+          "focus": "可克隆、可本地实装的高增长 AI 引擎、Agent 插件与工具链"
+        }
+      ]
+    },
+    {
+      "tier": "L3_practitioners_and_independent_tests",
+      "label": "一线实践者与独立实测（去水分、讲真实体验）",
+      "sources": [
+        {
+          "name": "Simon Willison's Weblog Atom",
+          "kind": "atom",
+          "url": "https://simonwillison.net/atom/everything/",
+          "verified_2026_12_21": true,
+          "focus": "高频一手实测、浏览器端 WebAssembly/SQLite AI 工具、客观上手笔记"
+        },
+        {
+          "name": "Ethan Mollick — One Useful Thing",
+          "kind": "rss",
+          "url": "https://www.oneusefulthing.org/feed",
+          "verified_2026_12_21": true,
+          "focus": "非工程师视角下的 AI 真实能力实验（教学、创意、决策与组织落差）"
+        },
+        {
+          "name": "Sebastian Raschka — Ahead of AI",
+          "kind": "rss",
+          "url": "https://magazine.sebastianraschka.com/feed",
+          "verified_2026_12_21": true,
+          "focus": "开放权重模型架构、单机硬件实测与能力演进深度拆解"
+        },
+        {
+          "name": "Latent Space RSS",
+          "kind": "rss",
+          "url": "https://www.latent.space/feed",
+          "verified_2026_12_21": true,
+          "focus": "AI 工程师社区一线能力汇总与全双工/上下文层等前沿专题"
+        },
+        {
+          "name": "Product Hunt Feed",
+          "kind": "rss",
+          "url": "https://www.producthunt.com/feed",
+          "verified_2026_12_21": true,
+          "focus": "消费级创意、玩耍、交互新产品早期雷达（需人工过滤换皮套壳）"
+        }
+      ]
+    }
+  ]
+}

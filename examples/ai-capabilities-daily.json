@@ -1,0 +1,150 @@
+{
+  "date": "2026-12-21",
+  "channel": "tech",
+  "title": "最新的 AI 能做什么｜2026-12-21",
+  "subtitle": "5 项前沿真实能力深拆 · 4 条可玩线索 · 3 词条百科 · 点击标题展开",
+  "header_template": "turquoise",
+  "editor_note": "本期聚焦「AI 实际能做出什么新东西」：对话不再只输出纯文字，OpenAI 拆解了动态生成交互界面的底层设计；DeepMind 让音乐模型从一键抽卡走向分轨共创；Anthropic 用代理群在公开基因组里筛出数百条候选科学猜想；开源侧，Molmo 3 把像素级视觉指向带进 vLLM，而 Context Mode 则用本地 SQLite 沙箱把编码代理的上下文噪音压掉九成以上。",
+  "categories": {
+    "products": [
+      {
+        "event": "openai-intelligent-ui-chatgpt",
+        "title": "AI 不再只回文字，能按问题现场拼出原生交互界面",
+        "source": "OpenAI 官方工程博客",
+        "date": "2026-12-18",
+        "signal": "OpenAI 官方工程长文拆解 · 交互式 UI 范式",
+        "lead": "OpenAI 公开 ChatGPT「Intelligent UI」的底层方案：让模型用 Markdown + JavaScript + 受控 JSX 原语实时拼出交互界面，替代纯文本和死板预设卡片。",
+        "story": "过去聊天机器人想做可视化只有两条路：直接吐整段 HTML（生成太慢、移动端 WebView 易卡顿）或提前写死天气/股票卡片（用户一问「对比两座城市」就失效）。OpenAI 的新方案是给模型一套低层级受控 JSX 原语组件，允许它在回复里混合 Markdown、JS 状态和交互控件，流式编译并渲染成与客户端风格一致的原生界面。\n\n文中展示了多类新能力：问「为什么加州海岸冬夏的日落方位不同」，AI 直接生成带日期滑块的实时地平线模拟器，拖动滑块即可看 23.4° 地轴倾角导致的 60° 日落方位偏移；问手表表径怎么量，则直接画出尺寸标注图与对照表。",
+        "so_what": "这是对话式 AI 交互形态的重要跃迁：当模型能按具体问题现场组装滑块、对照板和图形，学习、决策与探索类体验不再被困在长段落文字里。局限在于需要严谨的组件原语设计与沙箱运行时，否则容易出现排版错位或状态报错。",
+        "terms": ["Intelligent UI"],
+        "links": [
+          {
+            "label": "OpenAI 工程长文",
+            "url": "https://openai.com/index/how-we-built-intelligent-ui"
+          }
+        ]
+      },
+      {
+        "event": "deepmind-lyria-4-music-coproduction",
+        "title": "AI 音乐从「一键抽卡」进化到分段落、分乐器协同编曲",
+        "source": "Google DeepMind",
+        "date": "2026-12-15",
+        "signal": "官方发布 · 上线 Flow Music / Gemini API / AI Studio",
+        "lead": "DeepMind 发布音乐模型 Lyria 4，支持先规划整首歌结构、围绕用户自己的清唱或录音编曲，并允许只改某一段落或单个乐器而不破坏其余轨道。",
+        "story": "早期 AI 音乐工具最大的痛点是「一锤子买卖」——输入提示词抽一段音频，只要副歌或鼓点不满意就只能整首重来。Lyria 4 的核心改变是先生成全曲结构规划，再让创作者以合作者的方式来回迭代：可以上传自己哼唱的旋律片段或实录乐器，让模型围绕它铺和声与编曲，也可以单独重写某段主歌或替换某条乐器声部，同时锁住已经满意的部分。\n\n该模型已率先在 Google Flow Music、Gemini API、Google AI Studio 及符合条件的 Gemini 订阅中推出。",
+        "so_what": "对非专业音乐爱好者与独立创作者来说，关键突破不是音质又高了多少，而是「局部可编辑性」——只有改坏的地方能单独重来，AI 才真正进入创作流程而不是一次性玩具。实际分轨一致性和版权归属细则仍待创作者实测检验。",
+        "links": [
+          {
+            "label": "DeepMind 官方发布",
+            "url": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/"
+          }
+        ]
+      }
+    ],
+    "models": [
+      {
+        "event": "anthropic-claude-conjectures-biology",
+        "title": "AI 代理群筛查公开基因组数据，产出数百条开放科学猜想",
+        "source": "Anthropic 官方",
+        "date": "2026-12-17",
+        "signal": "公开候选目录 + 最高 1 亿美元科研资助计划",
+        "lead": "Anthropic 分子生物学团队在两个月内用多组 Claude 代理扫描公开基因组数据库，筛选出数百条候选生物学发现并向全球研究者公开目录与最高 1 亿美元资助。",
+        "story": "不同于让大模型写综述或润色论文，这次 Anthropic 让多组 Claude 代理直接分析公开基因组数据，结合既有生信方法与团队新开发的工具，在两个月内生成了数万条候选模式，经人工与系统筛查后公开数百条最具潜力的「猜想目录（Claude Conjectures）」，涵盖跨生命之树的异常遗传密码（例如以八碱基而非传统三碱基读取的候选机制）等方向。\n\n全球研究者可直接审阅每条猜想背后的证据链，并申请最高总计 1 亿美元的资助去实验室做湿实验验证。",
+        "so_what": "这展示了 AI 在科学发现中的务实定位：不是宣称「AI 独立做出诺奖级突破」，而是把海量公开数据里人类来不及逐一排查的异常模式成批挖出来，交给科学家做低成本筛选与湿实验证伪。最终价值取决于多少条猜想能经受真实实验检验。",
+        "links": [
+          {
+            "label": "Claude Conjectures 目录",
+            "url": "https://www.anthropic.com/conjectures"
+          }
+        ]
+      },
+      {
+        "event": "allenai-molmo3-vllm-pointing-segmentation",
+        "title": "视觉模型直接「指像素」并分割物体，已接入 vLLM 推理引擎",
+        "source": "Hugging Face · AllenAI",
+        "date": "2026-12-17",
+        "signal": "开源模型 + vLLM 插件实战拆解",
+        "lead": "AllenAI 分享将 Molmo 3 的注意力指向与分割头移植进 vLLM 的工程实战，让开源视觉模型不仅能看图说话，还能直接输出精准像素点与分割掩码。",
+        "story": "多数多模态大模型只擅长把图像转成文字描述，但要做机器人抓取、界面点击或图像精细编辑，模型必须能精准「指出物体在哪一个像素、边界怎么画」。Molmo 3 在视觉语言主干外引入了基于注意力的指向头（pointing head）和无文本分割头，可直接输出坐标点与掩码。\n\nAllenAI 工程师详细记录了如何通过插件机制把这些非标准模块塞进主打高吞吐的 vLLM 推理管线中，让精准视觉定位能够以生产级速度服务外部应用。",
+        "so_what": "像素级「指哪打哪」是视觉 AI 从聊天迈向现实世界操作（GUI 代理、具身机器人、交互式修图）的底座能力；把它接进 vLLM 说明开源阵营正在打通「新奇视觉能力 → 低延迟生产部署」的最后一公里。",
+        "terms": ["vLLM"],
+        "links": [
+          {
+            "label": "Hugging Face 技术博客",
+            "url": "https://huggingface.co/blog/allenai/molmo3-vllm"
+          }
+        ]
+      }
+    ],
+    "opensource": [
+      {
+        "event": "mksglu-context-mode-mcp-sandbox",
+        "title": "本地沙箱拦截 99% 工具长输出，让编码代理不再被日志撑爆",
+        "source": "GitHub · mksglu/context-mode",
+        "date": "2026-12-20",
+        "signal": "43K★ · npm 130 万次下载 · 开源本地 MCP 沙箱",
+        "lead": "免费本地插件 Context Mode 通过独立沙箱和 SQLite 全文检索拦截编码代理的命令与网页长输出，官方基准称中位数回复体积缩小 99.4%。",
+        "story": "用 Codex、Claude Code 等编码代理处理大型仓库时，跑一次全量测试或抓一份长文档往往瞬间吐出上百 KB 原始文本，迅速吃光上下文窗口并导致模型注意力漂移。Context Mode 以本地 MCP 插件形态运行在开发者电脑上，支持 11 款主流编码代理：它把命令执行与网页读取放进本地沙箱，把完整输出存入项目级 SQLite FTS5 索引，只把代理主动检索或脚本筛选出的极小结果回传上下文。\n\n插件本身永久免费且零遥测，所有索引均保存在本机；团队另提供付费托管的 Context Mode Gateway 处理跨会话长期记忆。",
+        "so_what": "不换底层大模型、单靠「上下文工程」就能把长会话成本和噪音降一个数量级：在真实长文档归档检索与百 KB 级 CI 报错日志压测中，上下文体积可压缩逾九成同时保持关键报错行高召回。",
+        "terms": ["FTS5"],
+        "links": [
+          {
+            "label": "GitHub 仓库",
+            "url": "https://github.com/mksglu/context-mode"
+          }
+        ]
+      }
+    ]
+  },
+  "quick_signals": [
+    {
+      "event": "simonw-datasette-lite-web-component",
+      "status": "已核原件",
+      "subject": "浏览器零后端数据探索",
+      "text": "Simon Willison 发布 <datasette-lite> npm Web 组件，借助 Pyodide 与 WebAssembly，几行 HTML 就能在任意网页里直接内嵌可交互 SQLite 数据探索器。",
+      "url": "https://simonwillison.net/2026/Dec/20/datasette-lite-web-component/"
+    },
+    {
+      "event": "show-hn-canvas-browser",
+      "status": "已核原件",
+      "subject": "无限画布兔子洞浏览器",
+      "text": "独立开发者在 Show HN 发布 Canvas Browser（454 赞），用无限画布替代标签页，按 Option+点击直接在原页面旁展开新网页，适合好奇心驱动的深度漫游（目前仅支持 Apple Silicon macOS 15+）。",
+      "url": "https://news.ycombinator.com/item?id=50975131"
+    },
+    {
+      "event": "show-hn-chonk-cpp-3090",
+      "status": "快讯/未核原件",
+      "subject": "单张 3090 跑 95B 开放模型",
+      "text": "开发者在 Show HN 展示 chonk.cpp（421 赞），称在单张消费级 RTX 3090 上运行 Mistral 5 Nano（95B）达到 107.9 tok/s，尚待更多第三方硬件复测。",
+      "url": "https://github.com/V3sr/chonk.cpp"
+    },
+    {
+      "event": "show-hn-wisdomtable-80yo",
+      "status": "已核原件",
+      "subject": "80 岁创作者的 AI 思想圆桌",
+      "text": "80 岁独立开发者在 Show HN 展示用 AI 搭建的 WisdomTable（510 赞），让用户自选历史或思想对谈者围绕人生难题展开圆桌讨论，展现非效率类 AI 体验的吸引力。",
+      "url": "https://wisdomtable.ai/"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Intelligent UI",
+      "full_name": "生成式交互界面（OpenAI ChatGPT 新回复系统）",
+      "one_liner": "让大模型用 Markdown 混合受控 JSX 原语与 JS 状态，按具体问题流式拼装滑块、图表、对照板等原生交互控件，而非只输出静态文字或写死卡片。",
+      "url": "https://openai.com/index/how-we-built-intelligent-ui"
+    },
+    {
+      "term": "vLLM",
+      "full_name": "vLLM 高吞吐大模型推理引擎",
+      "one_liner": "开源的大语言模型与视觉语言模型服务端推理框架，通过分页注意力（PagedAttention）等技术显著提升并发吞吐并降低显存浪费。",
+      "url": "https://github.com/vllm-project/vllm"
+    },
+    {
+      "term": "FTS5",
+      "full_name": "SQLite Full-Text Search 5（全文检索引擎）",
+      "one_liner": "SQLite 内置的轻量级本地全文检索扩展，支持 BM25 相关性排序，无需外部数据库服务即可在毫秒级搜索数百万字本地文本。",
+      "url": "https://www.sqlite.org/fts5.html"
+    }
+  ],
+  "coverage_note": "首期「最新的 AI 能做什么」能力日报 · 覆盖 15 个实测可用的一手实验室/开源/实践者信源（2026-12-21 实测全部 HTTP 200）。"
+}

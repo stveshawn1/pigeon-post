@@ -1,0 +1,3 @@
+# Core pipeline runs on Python 3.9+ standard library with ZERO mandatory dependencies!
+# Optional: install lxml for faster HTML DOM extraction in fetch_evidence.py (falls back to stdlib automatically).
+# lxml>=5.0

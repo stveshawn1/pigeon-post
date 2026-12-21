@@ -1,0 +1,6 @@
+# Example crontab entries for automated L1-L3 collection or agent triggers
+# Adjust paths and timezone to match your environment.
+TZ=Asia/Shanghai
+
+# Run L1-L3 deterministic collection & ranking at 08:20 every morning
+20 8 * * * cd /path/to/pigeon-post && python3 -m pigeon_post.collect_candidates --channel tech --mode daily | python3 -m pigeon_post.ranker --channel tech --mode daily | python3 -m pigeon_post.fetch_evidence --mode daily > ./data/latest-tech-evidence.json 2>> ./data/cron.log
