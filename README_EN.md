@@ -1,47 +1,58 @@
-# 🕊️ Pigeon Post
-
-**Zero-dependency multi-source news intelligence pipeline — sift noise, verify primary sources, and deliver clean multi-channel briefs to Feishu / Lark, DocxXML, and Interactive HTML.**
+# Pigeon Post
 
 [![CI](https://github.com/stveshawn1/pigeon-post/actions/workflows/ci.yml/badge.svg)](https://github.com/stveshawn1/pigeon-post/actions/workflows/ci.yml)
 [![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue.svg)](https://www.python.org/downloads/)
-[![Zero Dependencies](https://img.shields.io/badge/dependencies-stdlib%20only-brightgreen.svg)](#30-second-quickstart)
+[![Dependencies: stdlib](https://img.shields.io/badge/dependencies-stdlib%20only-brightgreen.svg)](#30-second-local-demo)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-**English** | [简体中文](README.md)
+**English** | [简体中文](README.md) | [Agent Entrypoint (AGENTS.md)](AGENTS.md)
 
----
+LLM news bots usually break in one of two ways. Pure scripts dump noisy link lists nobody reads. Pure agents re-report yesterday's stories under new headlines, hallucinate traction numbers, or blow past chat card size limits.
 
-`pigeon-post` is a **zero-dependency, out-of-the-box** news intelligence & briefing toolkit designed to pair deterministic Python engineering (collection, deduplication, ranking, evidence extraction, card size compaction, idempotent delivery) with any AI agent for high-signal editorial synthesis.
+Pigeon Post splits the job. Deterministic Python scripts (stdlib only) handle collection, clustering, ranking, primary-source text extraction, 30-day deduplication, glossary filtering, card compaction, and delivery verification. An AI agent only writes the short, evidence-backed summaries in the middle.
 
-## Highlights
+Feishu / Lark is one built-in destination alongside interactive HTML, Markdown, and generic JSON webhooks. A single-file sink interface lets you or your coding agent add Slack, Telegram, Notion, Email, or Discord without touching core code.
 
-- **Zero Mandatory Dependencies**: Core pipeline runs purely on Python 3.9+ stdlib (`lxml` is optional for faster HTML parsing).
-- **Three Isolated Channels + Evening & Weekly v2**:
-  - `tech` (AI & Tech Startups: `daily` / `evening`)
-  - `finance` (Macro, Markets & Deals: `finance`)
-  - `geopolitics` (Diplomacy, Security & Trade: `geopolitics`)
-  - `weekly` (Sunday cross-channel structural trends v2, isolated from daily dedup history)
-- **Built-in Public Feeds**: Ships with 36 curated RSS/Atom feeds in [`config/feeds.json`](config/feeds.json) + live GitHub Trending, YC Launches, and HN Algolia enrichment. Optional read-only adapters for local `yarr` and `TrendRadar` databases.
-- **Four Downstream Formats**:
-  1. **Feishu Card 2.0**: Color-coded channels, collapsible deep-reads, mobile-safe VChart, and a 3-tier automatic compaction ladder keeping cards under Feishu's 29 KB budget without truncating narratives.
-  2. **Single-Card Channel Switcher**: Switch between `tech`, `finance`, and `geopolitics` inside one Feishu card via `card.action.trigger` + [`gateway/gateway.py`](gateway/gateway.py).
-  3. **Standalone Interactive HTML Reader**: Zero-CDN single-file reader with multi-channel tab switching, hover glossary cards (desktop) & bottom sheets (mobile), and strict XSS escaping.
-  4. **Feishu Docs (DocxXML)**: Generates valid DocxXML with callouts, structured glossary tables, and optional `<html5-block>` embeds.
-- **30-Day Deduplication & Persistent Glossary**: SQLite-backed per-channel history with follow-up delta validation, dangling-subject linting, and cross-day glossary filtering (automatically strips common-sense terms, headline self-references, and previously explained terms).
+## Output previews
 
-## 30-Second Quickstart (No Feishu Account Needed)
+### Feishu Card 2.0 (color-coded channels + single-card channel switcher)
+
+![Pigeon Post Feishu Card 2.0 Preview](docs/assets/preview-feishu-cards.png)
+
+Ready-to-paste Feishu Card 2.0 JSON files live in [`examples/cards/`](examples/cards/). Paste any file into the [Feishu Card Builder](https://open.feishu.cn/cardkit) to test the interactive card layout without installing anything.
+
+### Standalone interactive HTML reader
+
+![Pigeon Post Interactive HTML Reader](docs/assets/preview-html-reader.png)
+
+Single HTML file with zero external CDN links, 3-channel tab switching, desktop hover glossary cards, and mobile bottom sheets.
+
+## Let your AI agent set it up
+
+This repo ships with [`AGENTS.md`](AGENTS.md), [`CLAUDE.md`](CLAUDE.md), [`llms.txt`](llms.txt), and a drop-in Agent Skill at [`skills/pigeon-post/SKILL.md`](skills/pigeon-post/SKILL.md). Hand this prompt to Claude Code, Codex, Antigravity, or Cursor:
+
+```text
+Read AGENTS.md and skills/pigeon-post/SKILL.md in https://github.com/stveshawn1/pigeon-post.
+Clone and install pigeon-post locally, run the offline demo so I can inspect the output,
+and then wire it to [Feishu / Markdown / Webhook / Slack / Telegram].
+```
+
+## 30-second local demo (no accounts or API keys)
 
 ```bash
 git clone https://github.com/stveshawn1/pigeon-post.git
 cd pigeon-post
 
-# Run full unit tests + generate offline 3-channel HTML, Feishu cards, and DocxXML previews
 bash scripts/quickstart.sh
+# Or install the CLI:
+# pip install -e . && pigeon-post demo ./output
 ```
 
-Open `./output/demo-all-channels.html` in any browser to explore the interactive 3-channel reader.
+Open `./output/demo-all-channels.html` in any browser to inspect the 3-channel reader.
 
-### Run Live Multi-Source Collection
+### Live multi-source collection
+
+[`config/feeds.json`](config/feeds.json) includes 36 public RSS/Atom feeds across `tech`, `finance`, and `geopolitics`, paired with live GitHub Trending, YC Launches, and HN Algolia enrichment. Optional read-only adapters for local `yarr` and `TrendRadar` databases activate automatically if configured.
 
 ```bash
 python3 -m pigeon_post.collect_candidates --channel tech --direct-rss \
@@ -49,27 +60,57 @@ python3 -m pigeon_post.collect_candidates --channel tech --direct-rss \
   | python3 -m pigeon_post.fetch_evidence --top 8 --output ./output/tech-evidence.json
 ```
 
-## Feishu Setup (5 Minutes)
+## Pluggable downstream sinks
 
-See [`docs/FEISHU_SETUP.md`](docs/FEISHU_SETUP.md) for the complete walkthrough:
+List all built-in sinks and stubs:
+
+```bash
+python3 -m pigeon_post.cli sinks
+```
+
+| Sink (`--sink`) | Status | Target |
+| :--- | :--- | :--- |
+| `feishu` | Working | Feishu / Lark Card 2.0 via `lark-cli` (with idempotency and readback check) |
+| `html` | Working | Standalone zero-CDN interactive HTML reader |
+| `markdown` | Working | Clean Markdown digest for Obsidian, GitHub Discussions, email, or agent pipes |
+| `webhook` | Working | Generic HTTP JSON POST (`PIGEON_POST_WEBHOOK_URL`) for n8n, Zapier, Discord, WeCom, DingTalk |
+| `slack` | Stub (`--dry-run` preview ready) | Renders Slack Block Kit JSON; wire your Slack webhook or Bot token |
+| `telegram` | Stub (`--dry-run` preview ready) | Renders <=3900-char Telegram HTML chunks; wire your Bot API call |
+| `./my_sink.py` | Dynamic plugin | Load any local Python file implementing `DeliverySink` |
+
+Try non-Feishu outputs right away:
+
+```bash
+python3 -m pigeon_post.cli deliver --sink markdown --input examples/tech-daily.json --output ./output/today.md
+python3 -m pigeon_post.cli deliver --sink webhook --input examples/tech-daily.json --dry-run
+python3 -m pigeon_post.cli deliver --sink slack --input examples/tech-daily.json --dry-run
+```
+
+To add a custom destination, copy [`pigeon_post/sinks/custom_template.py`](pigeon_post/sinks/custom_template.py) and follow the 1-page contract in [`docs/CUSTOM_SINKS.md`](docs/CUSTOM_SINKS.md).
+
+## Feishu setup (optional, ~5 minutes)
+
+Full step-by-step instructions are in [`docs/FEISHU_SETUP.md`](docs/FEISHU_SETUP.md):
 
 ```bash
 npm install -g @larksuiteoapi/lark-cli
 LARKSUITE_CLI_CONFIG_DIR=~/.config/pigeon-post lark-cli config init
 python3 scripts/setup_feishu.py
 
-# Dry-run & send a test card without polluting dedup history
 python3 -m pigeon_post.send_daily_card --mode daily --dry-run --skip-history --input examples/tech-daily.json
 python3 -m pigeon_post.send_daily_card --mode daily --skip-history --input examples/tech-daily.json
 ```
 
+For in-place single-card channel switching and brief follow-up Q&A over WebSocket (no public IP required), see [`gateway/README.md`](gateway/README.md).
+
 ## Documentation
 
-- [Architecture Deep Dive](docs/ARCHITECTURE.md)
-- [Feishu Open Platform & lark-cli Setup](docs/FEISHU_SETUP.md)
-- [Brief JSON Schema Reference](docs/SCHEMA.md)
-- [AI Agent Editorial Contract](prompts/WORKFLOW.md)
-- [WebSocket Interactive Gateway](gateway/README.md)
+- [`AGENTS.md`](AGENTS.md) and [`skills/pigeon-post/SKILL.md`](skills/pigeon-post/SKILL.md)
+- [`docs/CUSTOM_SINKS.md`](docs/CUSTOM_SINKS.md)
+- [`docs/SCHEMA.md`](docs/SCHEMA.md)
+- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
+- [`docs/FEISHU_SETUP.md`](docs/FEISHU_SETUP.md)
+- [`prompts/WORKFLOW.md`](prompts/WORKFLOW.md)
 
 ## License
 

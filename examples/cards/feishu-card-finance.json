@@ -1,0 +1,344 @@
+{
+  "schema": "2.0",
+  "config": {
+    "update_multi": true,
+    "width_mode": "default"
+  },
+  "header": {
+    "template": "orange",
+    "title": {
+      "tag": "plain_text",
+      "content": "经济金融与投资早读｜2026-12-19"
+    },
+    "subtitle": {
+      "tag": "plain_text",
+      "content": "4 条精选深读 · 5 条快讯 · 6 词条百科 · 点击卡片展开"
+    }
+  },
+  "body": {
+    "direction": "vertical",
+    "vertical_spacing": "10px",
+    "padding": "12px 12px 12px 12px",
+    "elements": [
+      {
+        "tag": "markdown",
+        "content": "Anthropic 市值破两万亿同时筹贷 170 亿购芯，预测市场内幕交易首案定罪与白宫施压美联储理事同日发酵。"
+      },
+      {
+        "tag": "hr"
+      },
+      {
+        "tag": "markdown",
+        "content": "<text_tag color='orange'>🏛️ 宏观与央行 · 1</text_tag>"
+      },
+      {
+        "tag": "collapsible_panel",
+        "element_id": "panel_item_1",
+        "expanded": false,
+        "background_color": "grey",
+        "direction": "vertical",
+        "vertical_spacing": "8px",
+        "padding": "10px 12px 10px 12px",
+        "border": {
+          "color": "grey",
+          "corner_radius": "8px"
+        },
+        "header": {
+          "title": {
+            "tag": "markdown",
+            "content": "<text_tag color='orange'>01</text_tag> **特朗普称想解雇美联储理事库克，并施压降息**"
+          },
+          "vertical_align": "top",
+          "padding": "2px 2px 2px 2px",
+          "icon": {
+            "tag": "standard_icon",
+            "token": "down-bold_outlined",
+            "color": "grey"
+          },
+          "icon_position": "right",
+          "icon_expanded_angle": -180
+        },
+        "elements": [
+          {
+            "tag": "markdown",
+            "content": "<font color='grey'>Wall Street Journal · 2026-12-18 · WSJ 权威信源</font>\n\n12 月 18 日，美国总统特朗普在佛罗里达州海湖庄园公开表示，他「想要」解雇美联储理事丽莎·库克（Lisa Cook）。就在几天前，一个白宫委员会刚刚围绕针对库克的抵押贷款欺诈指控举行闭门听证会，但库克拒绝出席。\n\n当被记者问及库克究竟做了什么足以遭到罢免时，特朗普回应称：「第一，我认为她不称职；第二，我不认为她品行端正，她不该待在那个位置上。」他紧接着补充道：**「而且美联储应该降低利率。」**\n\n面对记者追问其本人是否亲眼见过任何欺诈证据，特朗普拒绝置评，仅表示「这将会是或已经是一起法律案件」。\n\n**冷静判断**\n白宫把针对单一理事的司法调查与公开要求降息并置，再度将[美联储理事罢免门槛 ↗](https://en.wikipedia.org/wiki/Federal_Reserve_Board_of_Governors)与央行独立性推向风口。一旦总统尝试跨过法定限制解职理事，长端美债期限溢价与美元信用预期都将面临重新定价。\n\n<font color='grey'>📚 词条速查：美联储理事罢免门槛（展开卡底百科看白话定义）</font>"
+          },
+          {
+            "tag": "button",
+            "element_id": "btn_open_1",
+            "type": "primary_text",
+            "size": "small",
+            "text": {
+              "tag": "plain_text",
+              "content": "打开原件 · WSJ 报道原文 ↗"
+            },
+            "behaviors": [
+              {
+                "type": "open_url",
+                "default_url": "https://www.wsj.com/politics/policy/trump-will-make-the-call-on-feds-lisa-cook-after-hearing-she-skipped-hassett-says-7a2b61b8?mod=rss_socialeconomyfeed",
+                "pc_url": "https://www.wsj.com/politics/policy/trump-will-make-the-call-on-feds-lisa-cook-after-hearing-she-skipped-hassett-says-7a2b61b8?mod=rss_socialeconomyfeed",
+                "ios_url": "https://www.wsj.com/politics/policy/trump-will-make-the-call-on-feds-lisa-cook-after-hearing-she-skipped-hassett-says-7a2b61b8?mod=rss_socialeconomyfeed",
+                "android_url": "https://www.wsj.com/politics/policy/trump-will-make-the-call-on-feds-lisa-cook-after-hearing-she-skipped-hassett-says-7a2b61b8?mod=rss_socialeconomyfeed"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "hr"
+      },
+      {
+        "tag": "markdown",
+        "content": "<text_tag color='blue'>📈 市场与资产 · 1</text_tag>"
+      },
+      {
+        "tag": "collapsible_panel",
+        "element_id": "panel_item_2",
+        "expanded": false,
+        "background_color": "grey",
+        "direction": "vertical",
+        "vertical_spacing": "8px",
+        "padding": "10px 12px 10px 12px",
+        "border": {
+          "color": "grey",
+          "corner_radius": "8px"
+        },
+        "header": {
+          "title": {
+            "tag": "markdown",
+            "content": "<text_tag color='blue'>02</text_tag> **Anthropic 收涨 12%，市值首破 2 万亿美元**"
+          },
+          "vertical_align": "top",
+          "padding": "2px 2px 2px 2px",
+          "icon": {
+            "tag": "standard_icon",
+            "token": "down-bold_outlined",
+            "color": "grey"
+          },
+          "icon_position": "right",
+          "icon_expanded_angle": -180
+        },
+        "elements": [
+          {
+            "tag": "markdown",
+            "content": "<font color='grey'>CNBC · 华尔街见闻 · 2026-12-18 · 2源共振 (CNBC/华尔街见闻)</font>\n\n12 月 18 日美股收盘，AI 公司 Anthropic（代码 ANT）大涨 **12%**，在连续六个交易日走高后，收盘总市值首次突破 **2 万亿美元**。公司将于下周一开盘时正式被纳入纳斯达克 100 指数，被动资金配置预期直接助推了本周行情。\n\nAnthropic 于今年 11 月 19 日在纳斯达克完成创纪录 IPO，上市首日市值约 1.8 万亿美元。受华尔街质疑数万亿美元 AI 基础设施投入回报影响，该股上市初期一度震荡；但 11 月 25 日以来，Anthropic 仅出现过两个下跌交易日，市场对 AI 交易的信心明显修复。\n\n基本面预期集中在企业级市场份额与防御 AI 驱动网攻的能力。投行 Piper Sandler 本周三首次覆盖该股并给出「增持」评级及 **170 美元** 目标价，称其主要变现周期仍在前方；联合创始人兼总裁丹妮拉·阿莫代伊个人身家也升至约 320 亿美元，成为美国最富有的白手起家女性。\n\n**冷静判断**\nAnthropic 从 1.8 万亿起步仅用一个月突破 2 万亿美元并火速入指，说明华尔街资金对头部企业级 AI 资产的定价已与传统云巨头看齐。但高估值也抬高了后续营收兑现与毛利稳定的容错门槛。\n\n<font color='grey'>补充信源：[华尔街见闻行情 ↗](https://wallstreetcn.com/articles/3788416)</font>"
+          },
+          {
+            "tag": "button",
+            "element_id": "btn_open_2",
+            "type": "primary_text",
+            "size": "small",
+            "text": {
+              "tag": "plain_text",
+              "content": "打开原件 · CNBC 报道原文 ↗"
+            },
+            "behaviors": [
+              {
+                "type": "open_url",
+                "default_url": "https://www.cnbc.com/2026/12/18/anthropic-stock-ipo-market-cap.html",
+                "pc_url": "https://www.cnbc.com/2026/12/18/anthropic-stock-ipo-market-cap.html",
+                "ios_url": "https://www.cnbc.com/2026/12/18/anthropic-stock-ipo-market-cap.html",
+                "android_url": "https://www.cnbc.com/2026/12/18/anthropic-stock-ipo-market-cap.html"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "hr"
+      },
+      {
+        "tag": "markdown",
+        "content": "<text_tag color='purple'>💼 并购与投融资 · 1</text_tag>"
+      },
+      {
+        "tag": "collapsible_panel",
+        "element_id": "panel_item_3",
+        "expanded": false,
+        "background_color": "grey",
+        "direction": "vertical",
+        "vertical_spacing": "8px",
+        "padding": "10px 12px 10px 12px",
+        "border": {
+          "color": "grey",
+          "corner_radius": "8px"
+        },
+        "header": {
+          "title": {
+            "tag": "markdown",
+            "content": "<text_tag color='purple'>03</text_tag> **高盛探讨分层担保，Anthropic 筹贷 170 亿购芯**"
+          },
+          "vertical_align": "top",
+          "padding": "2px 2px 2px 2px",
+          "icon": {
+            "tag": "standard_icon",
+            "token": "down-bold_outlined",
+            "color": "grey"
+          },
+          "icon_position": "right",
+          "icon_expanded_angle": -180
+        },
+        "elements": [
+          {
+            "tag": "markdown",
+            "content": "<font color='grey'>华尔街见闻 · 2026-12-16 · 融资 $17.0B · 华尔街见闻热榜 #2</font>\n\n据华尔街见闻综合外媒报道，Anthropic 正与高盛、阿波罗全球管理公司及黑石洽谈约 **170 亿美元债务融资**，用于采购英伟达芯片。若交易落地，将成为英伟达今年 8 月联合六家大型资管机构推出 5,000 亿美元算力融资框架后的首笔成交。\n\n该框架此前停滞四个月，症结在于英伟达「剩余价值支持协议」最高仅提供 **25%** 担保，远低于博通在同类融资中的兜底幅度（Anthropic 今年 6 月 350 亿美元与 10 月 630 亿美元芯片融资中，博通分别担保 85.7% 与 72.5%）。为打消贷方顾虑，高盛与阿波罗探讨三级[债务分层 ↗](https://en.wikipedia.org/wiki/Tranche)：优先级以芯片本身作抵押，夹层引入英伟达 25% 担保（按上限测算约兜底 40 亿美元），劣后级完全无担保，剩余近 130 亿美元敞口仍由贷款方承担。\n\nAnthropic 不到四周前刚通过 IPO 及 260 亿美元供应商定向配售（英伟达认购约 100 亿美元）筹资超 1,070 亿美元，却在上市文件中披露 **8,954 亿美元** 未来算力与基建支出承诺。相关机构拒绝置评或未回应，交易条款仍存变数。\n\n**冷静判断**\n供应商先参股客户、再以有限担保撬动华尔街私募信贷（含阿波罗关联保险资金池 Athene）让客户回头买卡，[循环融资 ↗](https://en.wikipedia.org/wiki/Circular_financing)敞口正加速外溢至传统金融体系。芯片若加速迭代贬值，夹层与劣后级将最先承压。\n\n<font color='grey'>📚 词条速查：债务分层 · 循环融资（展开卡底百科看白话定义）</font>"
+          },
+          {
+            "tag": "button",
+            "element_id": "btn_open_3",
+            "type": "primary_text",
+            "size": "small",
+            "text": {
+              "tag": "plain_text",
+              "content": "打开原件 · 华尔街见闻原文 ↗"
+            },
+            "behaviors": [
+              {
+                "type": "open_url",
+                "default_url": "https://wallstreetcn.com/articles/3788281",
+                "pc_url": "https://wallstreetcn.com/articles/3788281",
+                "ios_url": "https://wallstreetcn.com/articles/3788281",
+                "android_url": "https://wallstreetcn.com/articles/3788281"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "hr"
+      },
+      {
+        "tag": "markdown",
+        "content": "<text_tag color='red'>⚖️ 金融监管与风险 · 1</text_tag>"
+      },
+      {
+        "tag": "collapsible_panel",
+        "element_id": "panel_item_4",
+        "expanded": false,
+        "background_color": "grey",
+        "direction": "vertical",
+        "vertical_spacing": "8px",
+        "padding": "10px 12px 10px 12px",
+        "border": {
+          "color": "grey",
+          "corner_radius": "8px"
+        },
+        "header": {
+          "title": {
+            "tag": "markdown",
+            "content": "<text_tag color='red'>04</text_tag> **美军士兵在 Polymarket 押注马杜罗案被判欺诈**"
+          },
+          "vertical_align": "top",
+          "padding": "2px 2px 2px 2px",
+          "icon": {
+            "tag": "standard_icon",
+            "token": "down-bold_outlined",
+            "color": "grey"
+          },
+          "icon_position": "right",
+          "icon_expanded_angle": -180
+        },
+        "elements": [
+          {
+            "tag": "markdown",
+            "content": "<font color='grey'>CNBC · Financial Times · 2026-12-18 · 2源共振 (CNBC/FT)</font>\n\n12 月 18 日，美国纽约曼哈顿联邦法院陪审团裁定，陆军特种部队士兵甘农·肯·范戴克（Gannon Ken Van Dyke）犯有 **电汇欺诈罪**，但判其另外四项指控（非法使用及盗窃非公开政府信息、大宗商品欺诈与非法货币交易）不成立。\n\n检方今年 4 月对其提起诉讼，指控范戴克利用美军早先抓捕委内瑞拉领导人尼古拉斯·马杜罗行动的机密情报，在[预测市场 ↗](https://en.wikipedia.org/wiki/Prediction_market)平台 [Polymarket ↗](https://en.wikipedia.org/wiki/Polymarket) 下注并获利超过 **40 万美元**。范戴克在庭审中拒绝认罪，辩称自己以为只是普通博彩且交易依据来自公开媒体报道。美国副联邦检察官肖恩·巴克利发表声明称，此案表明公职人员滥用涉密信息牟利必将承担刑事责任。\n\n这是美国检方在预测市场平台起诉并宣判的 **首起内幕交易案**。此外，一名谷歌员工米歇尔·斯帕纽洛已于今年 5 月因涉嫌利用公司「热搜榜」内幕在 Polymarket 押注被控洗钱、商品欺诈及[电汇欺诈 ↗](https://en.wikipedia.org/wiki/Mail_and_wire_fraud)，预计 2027 年 6 月开庭。\n\n**冷静判断**\n尽管四项专项指控未获陪审团支持，检方仍借适用范围极广的电汇欺诈罪完成定罪，为快速膨胀的预测市场划出刑事红线。后续涉及科技公司员工的审理，将进一步考验链上匿名下注的合规边界。\n\n<font color='grey'>📚 词条速查：Polymarket · 预测市场 · 电汇欺诈（展开卡底百科看白话定义）</font>\n\n<font color='grey'>补充信源：[FT 报道 ↗](https://www.ft.com/content/3178036f-87d0-46f1-a764-baf274cf7a27?syn-25a6b1a6=1)</font>"
+          },
+          {
+            "tag": "button",
+            "element_id": "btn_open_4",
+            "type": "primary_text",
+            "size": "small",
+            "text": {
+              "tag": "plain_text",
+              "content": "打开原件 · CNBC 庭审详报 ↗"
+            },
+            "behaviors": [
+              {
+                "type": "open_url",
+                "default_url": "https://www.cnbc.com/2026/12/18/polymarket-maduro-raid-gannon-van-dyke-wire-fraud-verdict.html",
+                "pc_url": "https://www.cnbc.com/2026/12/18/polymarket-maduro-raid-gannon-van-dyke-wire-fraud-verdict.html",
+                "ios_url": "https://www.cnbc.com/2026/12/18/polymarket-maduro-raid-gannon-van-dyke-wire-fraud-verdict.html",
+                "android_url": "https://www.cnbc.com/2026/12/18/polymarket-maduro-raid-gannon-van-dyke-wire-fraud-verdict.html"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "hr"
+      },
+      {
+        "tag": "collapsible_panel",
+        "element_id": "panel_quick_signals",
+        "expanded": false,
+        "background_color": "grey",
+        "direction": "vertical",
+        "vertical_spacing": "8px",
+        "padding": "10px 12px 10px 12px",
+        "border": {
+          "color": "grey",
+          "corner_radius": "8px"
+        },
+        "header": {
+          "title": {
+            "tag": "markdown",
+            "content": "<text_tag color='neutral'>⚡ 速览</text_tag> **其余 5 条值得留意**\n<font color='grey'>中国证监会座谈 / 英伟达会计调查 / 日本央行加息 / 巴布亚 LNG 投资 / 德国 MTU 竞购</font>"
+          },
+          "vertical_align": "center",
+          "padding": "2px 2px 2px 2px",
+          "icon": {
+            "tag": "standard_icon",
+            "token": "down-bold_outlined",
+            "color": "grey"
+          },
+          "icon_position": "right",
+          "icon_expanded_angle": -180
+        },
+        "elements": [
+          {
+            "tag": "markdown",
+            "content": "<text_tag color='green'>已核</text_tag> **中国证监会座谈**：中国证监会主席吴清在京主持专家企业家座谈会，听取完善稳市机制、长钱长投考核及并购重组改革建议。 [原文 ↗](https://www.cls.cn/detail/2566409)\n\n<text_tag color='green'>已核</text_tag> **英伟达会计调查**：华尔街日报报道英伟达延迟季报披露会计流程缺陷，并确认正接受美国证券交易委员会等联邦与州机构调查。 [原文 ↗](https://www.wsj.com/finance/investing/nvidias-smooth-profit-margins-deserve-more-scrutiny-3e3d8138?mod=rss_markets_main)\n\n<text_tag color='neutral'>未核快讯</text_tag> **日本央行加息**：英国金融时报称日本央行加息 25 个基点至 1.5% 创 31 年新高，以应对通胀提速与日元走弱。 [原文 ↗](https://www.ft.com/content/71e0f823-6fbe-4731-b1f7-c0f290ac9b8b)\n\n<text_tag color='neutral'>未核快讯</text_tag> **巴布亚 LNG 投资**：华尔街日报称埃克森美孚与合作方敲定 138.5 亿美元巴布亚液化天然气项目最终投资决定，年产能约 600 万吨。 [原文 ↗](https://www.wsj.com/business/energy-oil/santos-jv-partners-take-final-investment-decision-on-13-85-billion-papua-lng-project-74a9eedb?mod=rss_markets_main)\n\n<text_tag color='neutral'>未核快讯</text_tag> **德国 MTU 竞购**：英国金融时报称德国航空发动机制造商 MTU 考虑竞购英国航空集团 Melrose，或搅局贝恩与安宏 88 亿英镑收购案。 [原文 ↗](https://www.ft.com/content/666cbe51-a150-4f6d-ba28-e54ff9235e17?syn-25a6b1a6=1)"
+          }
+        ]
+      },
+      {
+        "tag": "collapsible_panel",
+        "element_id": "panel_glossary",
+        "expanded": false,
+        "background_color": "grey",
+        "direction": "vertical",
+        "vertical_spacing": "8px",
+        "padding": "10px 12px 10px 12px",
+        "border": {
+          "color": "grey",
+          "corner_radius": "8px"
+        },
+        "header": {
+          "title": {
+            "tag": "markdown",
+            "content": "<text_tag color='indigo'>📚 百科</text_tag> **本期名词与实体百科（6 词）**\n<font color='grey'>Polymarket · 预测市场 · 电汇欺诈 · 债务分层 · 循环融资 · 美联储理事罢免门槛</font>"
+          },
+          "vertical_align": "center",
+          "padding": "2px 2px 2px 2px",
+          "icon": {
+            "tag": "standard_icon",
+            "token": "down-bold_outlined",
+            "color": "grey"
+          },
+          "icon_position": "right",
+          "icon_expanded_angle": -180
+        },
+        "elements": [
+          {
+            "tag": "markdown",
+            "content": "**Polymarket** · Polymarket 链上预测市场平台 [百科 ↗](https://en.wikipedia.org/wiki/Polymarket)\n全球交易量领先的加密货币预测市场平台，用户可针对选举、军事行动或经济数据结果买卖二元事件合约。\n<font color='grey'>关联今日：美军士兵范戴克在 Polymarket 押注马杜罗被捕事件获利逾 40 万美元，成为该类平台首起获判有罪的内幕交易刑事案。</font>\n\n**预测市场** · Prediction Market [百科 ↗](https://en.wikipedia.org/wiki/Prediction_market)\n把未来事件结果打包成可交易合约的金融市场，合约价格实时反映参与者对事件发生概率的集体定价。\n<font color='grey'>关联今日：随着交易规模迅速扩大，政府涉密人员与大厂内部员工借非公开信息套利的风险已触发美国联邦刑责追诉。</font>\n\n**电汇欺诈** · Wire Fraud · 美国联邦电汇欺诈罪 [百科 ↗](https://en.wikipedia.org/wiki/Mail_and_wire_fraud)\n美国联邦刑法中覆盖面极广的白领犯罪罪名，凡借助网络或电子通讯实施欺诈以谋取财物即可能触犯。\n<font color='grey'>关联今日：陪审团虽判范戴克四项专项罪名不成立，但仍依据电汇欺诈罪定罪，为监管打击预测市场内幕交易提供先例。</font>\n\n**债务分层** · Debt Tranching · 结构化分级信贷 [百科 ↗](https://en.wikipedia.org/wiki/Tranche)\n将同一笔贷款拆为优先、夹层、劣后等不同偿付顺位，让保守与激进资金按各自风险偏好分别认购。\n<font color='grey'>关联今日：高盛与阿波罗拟借三层结构把英伟达 25% 担保集中保护夹层，以撬动 Anthropic 170 亿美元购芯贷款。</font>\n\n**循环融资** · Circular Financing [百科 ↗](https://en.wikipedia.org/wiki/Circular_financing)\n上游供应商通过入股、贷款或担保向客户提供资金，客户再将资金回流购买该供应商产品的循环交易结构。\n<font color='grey'>关联今日：英伟达刚斥资约 100 亿美元认购 Anthropic 股份，又拟以 25% 担保助其借债买卡，加剧市场对需求成色的审视。</font>\n\n**美联储理事罢免门槛** · Federal Reserve Board of Governors · For-Cause Removal [百科 ↗](https://en.wikipedia.org/wiki/Federal_Reserve_Board_of_Governors)\n依《联邦储备法》，美国总统不能仅因利率政策分歧撤换任期 14 年的美联储理事，而须具备法定「正当理由」。\n<font color='grey'>关联今日：白宫委员会围绕房贷欺诈指控召开听证会，正是试图为特朗普公开主张解雇理事丽莎·库克寻找法律依据。</font>"
+          }
+        ]
+      },
+      {
+        "tag": "markdown",
+        "content": "<font color='grey'>覆盖 FT、WSJ、CNBC、华尔街见闻与财联社；FT 与 WSJ 部分付费墙条目严格依据 RSS 摘要降级为速览，未做外推。</font>"
+      }
+    ]
+  }
+}

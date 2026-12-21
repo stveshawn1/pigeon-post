@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from pigeon_post import cli, config
+from pigeon_post import cli, config, sinks
 
 
 class ConfigAndCliTests(unittest.TestCase):
@@ -52,6 +52,37 @@ class ConfigAndCliTests(unittest.TestCase):
             for name in expected:
                 p = out / name
                 self.assertTrue(p.is_file() and p.stat().st_size > 100, f"Invalid demo artifact: {p}")
+
+    def test_pluggable_sinks_and_custom_file_loading(self):
+        names = {item["name"] for item in sinks.list_sinks()}
+        for required in ("feishu", "html", "markdown", "webhook", "slack", "telegram"):
+            self.assertIn(required, names)
+
+        sample = config.PROJECT_ROOT / "examples" / "tech-daily.json"
+        payload = json.loads(sample.read_text(encoding="utf-8"))
+
+        with tempfile.TemporaryDirectory() as tmp:
+            md_path = Path(tmp) / "brief.md"
+            md_sink = sinks.get_sink("markdown")
+            res = md_sink.deliver(payload, sinks.SinkContext(channel="tech", output_path=md_path))
+            self.assertTrue(res["ok"])
+            self.assertTrue(md_path.is_file() and "## " in md_path.read_text(encoding="utf-8"))
+
+        for stub_name in ("webhook", "slack", "telegram"):
+            stub = sinks.get_sink(stub_name)
+            res = stub.deliver(payload, sinks.SinkContext(channel="tech", dry_run=True))
+            self.assertTrue(res["ok"] and res["dry_run"])
+
+        # Dynamic custom sink loading from file path
+        template_path = config.PROJECT_ROOT / "pigeon_post" / "sinks" / "custom_template.py"
+        custom = sinks.get_sink(str(template_path))
+        custom_res = custom.deliver(payload, sinks.SinkContext(channel="tech", dry_run=True))
+        self.assertTrue(custom_res["ok"] and custom_res["dry_run"])
+        self.assertGreater(custom_res["preview"]["count"], 0)
+
+        # Verify CLI `deliver` subcommand end-to-end
+        self.assertEqual(cli.main(["deliver", "--sink", "slack", "--input", str(sample), "--dry-run"]), 0)
+        self.assertEqual(cli.main(["deliver", "--sink", str(template_path), "--input", str(sample), "--dry-run"]), 0)
 
 
 if __name__ == "__main__":

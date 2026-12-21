@@ -1,0 +1,12 @@
+# Pigeon Post
+
+> Multi-source news collection, deterministic ranking, primary-source verification, 30-day deduplication, and pluggable brief delivery (Feishu Card 2.0, interactive HTML, Markdown, Webhooks, and custom Agent sinks). Python 3.9+ stdlib only.
+
+## Key entrypoints
+- [AGENTS.md](AGENTS.md): Complete agent guide, repository map, and rules.
+- [skills/pigeon-post/SKILL.md](skills/pigeon-post/SKILL.md): Drop-in Agent Skill for installing, running, and extending Pigeon Post.
+- [docs/CUSTOM_SINKS.md](docs/CUSTOM_SINKS.md): Contract for adding new downstream delivery adapters (Slack, Telegram, Notion, Email, Obsidian, etc.).
+- [docs/SCHEMA.md](docs/SCHEMA.md): Brief JSON schema (daily v4 and weekly v2).
+- [docs/FEISHU_SETUP.md](docs/FEISHU_SETUP.md): Feishu / Lark Open Platform and lark-cli setup.
+- [prompts/WORKFLOW.md](prompts/WORKFLOW.md): Editorial guardrails and scheduled execution contract.
+- [examples/cards/README.md](examples/cards/README.md): Ready-to-paste Feishu Card 2.0 JSON demos.

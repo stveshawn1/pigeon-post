@@ -1,213 +1,169 @@
-# 🕊️ Pigeon Post（飞鸽传书）
-
-**多源情报采风、确定性排序与原件核证、多下游飞书投递与交互式阅读套件**
+# Pigeon Post (飞鸽传书)
 
 [![CI](https://github.com/stveshawn1/pigeon-post/actions/workflows/ci.yml/badge.svg)](https://github.com/stveshawn1/pigeon-post/actions/workflows/ci.yml)
 [![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue.svg)](https://www.python.org/downloads/)
-[![Zero Dependencies](https://img.shields.io/badge/dependencies-stdlib%20only-brightgreen.svg)](#安装与-30-秒体验)
+[![Dependencies: stdlib](https://img.shields.io/badge/dependencies-stdlib%20only-brightgreen.svg)](#30-秒本地试用)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-[English](README_EN.md) | **简体中文**
+[English](README_EN.md) | **简体中文** | [给 AI Agent 看的入口 (AGENTS.md)](AGENTS.md)
 
----
+大多数用大模型做的新闻机器人有两个老毛病：纯脚本抓出来是一堆没法读的链接列表；全交给模型自由发挥，过两天就开始重复报昨天的旧闻、把个人小 Demo 顶上头条、编造数据，或者把飞书卡片撑破 30 KB 限制。
 
-`pigeon-post` 是一套**零外部 Python 依赖、开箱即用**的新闻与行业情报流水线：从 RSS、Hacker News、GitHub Trending、YC Launches（以及可选的本地 `yarr` / `TrendRadar`）采集多源信号，经过确定性打分、正文与评论核证、30 天跨频道隔离去重和持久化术语词库过滤，最终一键渲染并投递到 **飞书 Card 2.0 交互卡片**、**单卡三频道切换版**、**飞书云文档（DocxXML）** 和 **单文件交互式 HTML 阅读器**。
+Pigeon Post 把这两件事拆开了。采集、聚类、打分、正文与评论抓取、30 天跨日去重、术语词库过滤、体积压缩和幂等投递全部用 Python 标准库脚本固定下来；只把“把几条核实过的事实写成一段人话判断”留给 AI Agent。
 
----
+下游不绑定飞书。飞书卡片、单文件 HTML 阅读器、Markdown 和通用 JSON Webhook 已经内置好，同时留了 Slack、Telegram 占位适配器和单文件自定义 Sink 接口，方便你或你的 Agent 快速接到任何其他工具。
 
-## 核心特性
+## 效果预览
 
-- **零依赖开箱即用**：核心流水线完全基于 Python 3.9+ 标准库（`lxml` 仅作可选加速），无需配置数据库服务、消息队列或公网服务器。
-- **三频道严格隔离 + 周报 / 晚报版次**：
-  - 🤖 `tech`（AI 与科技创业：`daily` / `evening`）
-  - 📈 `finance`（经济金融与投资：`finance`）
-  - 🌍 `geopolitics`（国际政治与地缘：`geopolitics`）
-  - 🧭 `weekly`（周日跨频道结构性趋势周报 v2，与日报去重流完全隔离）
-- **四层可复现流水线（L1–L4）**：
-  - **L1 采集与聚类**（`collect_candidates.py`）：内置 36 个公开 RSS 源（[`config/feeds.json`](config/feeds.json)）+ GitHub Trending + YC Launches + HN Algolia，同时兼容只读接入本地 `yarr` 与 `TrendRadar`。
-  - **L2 确定性排序与护栏**（`ranker.py`）：多维权重、权威源识别、个人小 Demo 降权（G1 护栏）、热度客观信号提取。
-  - **L3 原件证据抓取**（`fetch_evidence.py`）：正文抽取、GitHub README / Release 抓取、HN 高信噪比反例评论提取。
-  - **L4 Agent 编辑规范与质量门禁**（[`prompts/WORKFLOW.md`](prompts/WORKFLOW.md) + `history.py` + `glossary.py`）：30 天防重、主体专名完整性 Lint、持久化新词词库（自动剔除常识词 / 标题自指词 / 历史已解释词）。
-- **四类飞书与离线阅读下游**：
-  1. **飞书 Card 2.0 独立卡片**：各频道独立视觉色板、折叠面板、VChart 手机端安全图表、内置 **≤29KB 三级自动压缩阶梯**（绝不截断核心叙事）。
-  2. **飞书单卡三频道切换版**：单张卡片顶部提供频道切换按钮，配合 WebSocket 网关原地刷新卡片。
-  3. **单文件零外链交互式 HTML**：支持单频道与三频道合并切换、术语 Hover 浮窗 / 移动端底部抽屉、安全 XSS 转义。
-  4. **飞书云文档（DocxXML）**：结构化标题、引用块、术语表与 `<html5-block>` 嵌入，自动识别缺失权限并返回申请链接。
-- **本地 WebSocket 交互网关**（[`gateway/gateway.py`](gateway/gateway.py)）：基于 `lark-cli` 长连接（**无需公网 IP**），承接单卡切换回调与简报上下文追问。
+### 飞书 Card 2.0 卡片（三频道独立卡 + 单卡三频道切换）
 
----
+![Pigeon Post Feishu Card 2.0 Preview](docs/assets/preview-feishu-cards.png)
 
-## 系统架构
+想直接看真实卡片交互，可以把 [`examples/cards/`](examples/cards/) 里的任意 JSON（科技、财经、地缘、单卡切换版、周报 v2）复制到飞书官方[卡片搭建工具](https://open.feishu.cn/cardkit)里预览，不需要先装代码。
+
+### 离线单文件交互式 HTML 阅读器
+
+![Pigeon Post Interactive HTML Reader](docs/assets/preview-html-reader.png)
+
+单文件零外链，支持顶部切换三频道、桌面端悬停查词和手机端底部抽屉查词。
+
+## 让你的 AI Agent 帮你安装和接入
+
+如果你正在用 Claude Code、Codex、Antigravity 或 Cursor，直接把下面这句话发给它就行。仓库根目录自带 [`AGENTS.md`](AGENTS.md)、[`CLAUDE.md`](CLAUDE.md)、[`llms.txt`](llms.txt) 和标准 Skill [`skills/pigeon-post/SKILL.md`](skills/pigeon-post/SKILL.md)，Agent 会自己读完文档、跑完测试并按你的目标渠道完成接入：
+
+```text
+请阅读 https://github.com/stveshawn1/pigeon-post 的 AGENTS.md 和 skills/pigeon-post/SKILL.md，
+帮我在本地克隆安装 pigeon-post，跑一次离线 demo 让我看效果，然后帮我接入 [飞书 / Markdown / Webhook / Slack / Telegram]。
+```
+
+也可以直接把 `skills/pigeon-post/` 复制进你本机的 `.agents/skills/` 或 `~/.claude/skills/` 目录。
+
+## 30 秒本地试用（不需要任何账号或 API Key）
+
+核心代码只用 Python 3.9+ 标准库（`lxml` 仅作可选解析加速）。克隆下来直接跑离线 Demo，会生成三频道 HTML 阅读器、周报 HTML、5 份飞书卡片 JSON 和一份飞书云文档 XML：
+
+```bash
+git clone https://github.com/stveshawn1/pigeon-post.git
+cd pigeon-post
+
+bash scripts/quickstart.sh
+# 或者安装全局命令：
+# pip install -e . && pigeon-post demo ./output
+```
+
+跑完后在浏览器打开 `./output/demo-all-channels.html` 就能看到完整交互效果。
+
+### 试跑真实采集（同样不需要飞书账号）
+
+仓库在 [`config/feeds.json`](config/feeds.json) 里内置了 36 个公开 RSS/Atom 源（覆盖科技、经济金融、国际政治三个频道），科技频道还会并发抓取 GitHub Trending、YC Launches 和 HN Algolia。本地没装 `yarr` 或 `TrendRadar` 时会自动走直连 RSS：
+
+```bash
+python3 -m pigeon_post.collect_candidates --channel tech --direct-rss \
+  | python3 -m pigeon_post.ranker --channel tech \
+  | python3 -m pigeon_post.fetch_evidence --top 8 --output ./output/tech-evidence.json
+```
+
+把 `--channel tech` 换成 `finance` 或 `geopolitics` 就能采另外两个频道。如果你所在网络需要代理，设置 `export PIGEON_POST_PROXY=http://127.0.0.1:7890`（或标准 `HTTPS_PROXY`），脚本会先直连，失败时再回退代理。
+
+## 流水线怎么工作
 
 ```mermaid
 flowchart LR
-    subgraph L1["L1 · 多源采集 (collect_candidates.py)"]
-        RSS["内置 RSS 源<br/>config/feeds.json"]
-        LIVE["GitHub Trending<br/>YC Launches / HN Algolia"]
-        OPT["可选本地加速<br/>yarr / TrendRadar"]
+    subgraph L1["L1 采集 (collect_candidates.py)"]
+        RSS["内置 RSS (config/feeds.json)"]
+        LIVE["GitHub Trending / YC / HN"]
+        OPT["可选本地源 (yarr / TrendRadar)"]
     end
 
-    subgraph L23["L2–L3 · 排序与证据核证"]
-        RANK["ranker.py<br/>多维打分 + G1 护栏"]
-        EVID["fetch_evidence.py<br/>原件正文 + 社区反例评论"]
+    subgraph L23["L2-L3 排序与核证"]
+        RANK["ranker.py (打分 + Demo 降权)"]
+        EVID["fetch_evidence.py (正文 + 反例评论)"]
     end
 
-    subgraph L4["L4 · 写作、去重与质检"]
-        AGENT["AI Agent / 编辑脚本<br/>prompts/WORKFLOW.md"]
-        GUARD["history.py + glossary.py<br/>30天隔离去重 · 主体Lint · 词库过滤"]
+    subgraph L4["L4 写作与质检"]
+        AGENT["AI Agent (prompts/WORKFLOW.md)"]
+        GUARD["history.py + glossary.py (30天去重 + 词库过滤)"]
     end
 
-    subgraph OUT["多下游渲染与投递"]
-        CARD["飞书 Card 2.0<br/>三频道 / 单卡切换 / 周报 v2"]
-        HTML["单文件交互 HTML<br/>零外链 · 术语抽屉"]
-        DOC["飞书云文档<br/>DocxXML + html5-block"]
-        GW["WebSocket 网关<br/>卡片切换回调 + 飞书追问"]
+    subgraph SINKS["可插拔下游 (pigeon_post/sinks/)"]
+        FEISHU["feishu (Card 2.0 / 云文档)"]
+        HTML["html (单文件阅读器)"]
+        MD["markdown (Obsidian / 邮件 / 管道)"]
+        HOOK["webhook (n8n / Discord / 企微)"]
+        CUSTOM["slack / telegram 占位 + 自定义 .py"]
     end
 
     RSS --> RANK
     LIVE --> RANK
     OPT -.可选.-> RANK
     RANK --> EVID --> AGENT --> GUARD
-    GUARD --> CARD
+    GUARD --> FEISHU
     GUARD --> HTML
-    GUARD --> DOC
-    CARD <--> GW
+    GUARD --> MD
+    GUARD --> HOOK
+    GUARD --> CUSTOM
 ```
 
----
+几个实际跑下来最管用的细节：
 
-## 安装与 30 秒体验
+1. 三频道与周报去重互相隔离。`daily` 和 `evening` 共用科技日更历史，`finance`、`geopolitics` 各自记账，`weekly` 只和往期周报比对，这样周日做跨天复盘时不会被本周日报拦掉。
+2. 术语百科有本地 SQLite 记忆（`glossary.py`）。常识词（OpenAI、美联储、API 这类）、当天标题刚提过的新版本号、以及前几天已经解释过的词，发卡前都会被脚本自动滤掉。
+3. 发卡前有主体残缺检查（`history.lint_payload`），会拦住“报告称……”“基金出资……”这类丢了专名的快讯。
+4. 飞书卡片内置三级防超限压缩（上限 29 KB），压缩时只收拢次要速览和外围装饰，不截断正文叙事。
 
-> **无需配置飞书账号或任何 API Key**，克隆后一条命令即可跑通全部单测，并生成完整的三频道交互式 HTML 阅读器、周报 HTML、飞书卡片 JSON 和 DocxXML 预览。
+## 多下游投递与 Agent 自定义口子
+
+用 `pigeon-post sinks` 可以看当前已注册的所有下游出口：
 
 ```bash
-git clone https://github.com/stveshawn1/pigeon-post.git
-cd pigeon-post
-
-# 方式一：一键运行测试 + 生成所有下游示例预览（零依赖）
-bash scripts/quickstart.sh
-# 或: make quickstart
-
-# 方式二：以可编辑包安装，获得 `pigeon-post` 全局命令
-pip install -e .
-pigeon-post demo ./output
+python3 -m pigeon_post.cli sinks
 ```
 
-运行完成后，用浏览器直接打开 `./output/demo-all-channels.html` 和 `./output/demo-weekly-v2.html` 即可查看离线交互式阅读效果；`./output/demo-card-*.json` 与 `./output/demo-feishu-doc.xml` 分别是飞书卡片 2.0 与云文档的预览产物。
+| 下游 (`--sink`) | 状态 | 用途 |
+| :--- | :--- | :--- |
+| `feishu` | 已实现 | 飞书 / Lark Card 2.0（含幂等防重与回读核验） |
+| `html` | 已实现 | 单文件交互式 HTML 阅读器 |
+| `markdown` | 已实现 | 干净的 Markdown 简报，可直接写入 Obsidian、GitHub Discussions 或喂给下一个 Agent |
+| `webhook` | 已实现 | 通用 HTTP JSON POST（`PIGEON_POST_WEBHOOK_URL`），接 n8n、Zapier、Discord、企业微信、钉钉 |
+| `slack` | 占位模板（支持 `--dry-run` 预览） | 已输出标准 Slack Block Kit JSON，填上你的 Webhook 或 Bot Token 就能发 |
+| `telegram` | 占位模板（支持 `--dry-run` 预览） | 已输出按 3900 字切分的 Telegram HTML，接 Bot API 即可发 |
+| `./my_sink.py` | 动态加载 | 传任意本地 `.py` 文件路径，无需改核心代码 |
 
-### 实时采集真实新闻（同样无需飞书账号）
+示例：不配置飞书，直接输出 Markdown 或预览 Slack / Webhook 结构：
 
 ```bash
-# 科技频道：自动使用内置 22 个公开 RSS + GitHub Trending + YC Launches + HN
-python3 -m pigeon_post.collect_candidates --channel tech --direct-rss \
-  | python3 -m pigeon_post.ranker --channel tech \
-  | python3 -m pigeon_post.fetch_evidence --top 8 --output ./output/tech-evidence.json
-
-# 经济金融频道
-python3 -m pigeon_post.collect_candidates --channel finance \
-  | python3 -m pigeon_post.ranker --channel finance > ./output/finance-ranked.json
-
-# 国际政治与地缘频道
-python3 -m pigeon_post.collect_candidates --channel geopolitics \
-  | python3 -m pigeon_post.ranker --channel geopolitics > ./output/geo-ranked.json
+python3 -m pigeon_post.cli deliver --sink markdown --input examples/tech-daily.json --output ./output/today.md
+python3 -m pigeon_post.cli deliver --sink webhook --input examples/tech-daily.json --dry-run
+python3 -m pigeon_post.cli deliver --sink slack --input examples/tech-daily.json --dry-run
 ```
 
-> 如处于需要代理的网络环境，只需设置 `export PIGEON_POST_PROXY=http://127.0.0.1:7890`（或标准 `HTTPS_PROXY`），脚本会自动直连优先、失败时回退代理。
+想接 Notion、邮箱、Discord 或内部系统，复制 [`pigeon_post/sinks/custom_template.py`](pigeon_post/sinks/custom_template.py)，按 [`docs/CUSTOM_SINKS.md`](docs/CUSTOM_SINKS.md) 里的接口契约写一个 30 行的类，把文件路径传给 `--sink` 就能跑。
 
----
+## 接入飞书（可选，约 5 分钟）
 
-## 5 分钟接入飞书投递
+完整权限清单和截图步骤见 [`docs/FEISHU_SETUP.md`](docs/FEISHU_SETUP.md)：
 
-完整图文步骤见 **[飞书开放平台配置指南（docs/FEISHU_SETUP.md）](docs/FEISHU_SETUP.md)**，核心只需 3 步：
+```bash
+npm install -g @larksuiteoapi/lark-cli
+LARKSUITE_CLI_CONFIG_DIR=~/.config/pigeon-post lark-cli config init
+python3 scripts/setup_feishu.py
 
-1. **安装并登录官方 `lark-cli`**：
-   ```bash
-   npm install -g @larksuiteoapi/lark-cli
-   LARKSUITE_CLI_CONFIG_DIR=~/.config/pigeon-post lark-cli config init
-   ```
-2. **运行交互式配置向导**（生成本地 `config/config.json`，已默认加入 `.gitignore`）：
-   ```bash
-   python3 scripts/setup_feishu.py
-   ```
-   或者直接复制模板并配置环境变量：
-   ```bash
-   cp config/config.example.json config/config.json
-   # 或 cp .env.example .env
-   ```
-3. **预检并试发样刊**（加 `--skip-history` 避免写入正式去重库）：
-   ```bash
-   # 先 dry-run 检查体积与 Lint 告警
-   python3 -m pigeon_post.send_daily_card --mode daily --dry-run --skip-history \
-     --input examples/tech-daily.json
-
-   # 发送独立频道卡片（自动核验身份 + 幂等防重 + 回读确认）
-   python3 -m pigeon_post.send_daily_card --mode daily --skip-history \
-     --input examples/tech-daily.json
-
-   # 合并生成三频道切换版交互 HTML（加 --attach-html 可同时发文件附件）
-   python3 -m pigeon_post.send_daily_card --bundle-html \
-     examples/tech-daily.json examples/finance-daily.json examples/geopolitics-daily.json \
-     --render-html ./output/today.html
-
-   # 生成飞书云文档（加 --dry-run 仅输出 XML，不调用接口）
-   python3 -m pigeon_post.render_feishu_doc --input examples/tech-daily.json --dry-run
-   ```
-
----
-
-## 与 AI Agent / 定时任务配合
-
-这套项目将**确定性工程**（采集、聚类、打分、正文抓取、去重、词库过滤、体积压缩、幂等投递与回读验证）全部收敛到 Python 脚本里，把**语义综合与判断**留给任意你喜欢的 AI Agent（Codex、Claude Code、Antigravity、Gemini CLI 等）：
-
-- 完整编辑红线与执行契约：[`prompts/WORKFLOW.md`](prompts/WORKFLOW.md)
-- 早班三频道 + 周日周报 Prompt 模板：[`prompts/morning-brief.md`](prompts/morning-brief.md)
-- 晚班增量 Prompt 模板：[`prompts/evening-brief.md`](prompts/evening-brief.md)
-- macOS `launchd` 与 `cron` 模板：[`deploy/`](deploy/)
-- 飞书双向追问与单卡三频道切换网关：[`gateway/README.md`](gateway/README.md)
-
----
-
-## 目录结构
-
-```text
-pigeon-post/
-├── pigeon_post/                 # 核心 Python 包（零外部依赖）
-│   ├── cli.py                    # 统一命令行入口 (`pigeon-post`)
-│   ├── config.py                 # 环境变量 / config.json 统一配置解析
-│   ├── collect_candidates.py     # L1 多源采集（内置 RSS + GitHub + YC + HN + 可选 yarr/TrendRadar）
-│   ├── ranker.py                 # L2 确定性多维打分与质量护栏
-│   ├── fetch_evidence.py         # L3 原件正文与社区评论抓取
-│   ├── collect_weekly.py         # 7 天跨频道周报聚合器
-│   ├── history.py                # SQLite 30 天隔离去重 + 主体残缺/标签 Lint
-│   ├── glossary.py               # 持久化术语词库（剔除常识/自指/历史已释词）
-│   ├── cards.py                  # 飞书 Card 2.0 渲染与 29KB 三级防截断压缩
-│   ├── render_html.py            # 单文件零外链交互式 HTML 阅读器
-│   ├── render_feishu_doc.py      # 飞书云文档 DocxXML 渲染与发布
-│   ├── feishu.py                 # lark-cli 身份校验、幂等发送、回读与归档
-│   └── send_daily_card.py        # 投递编排主入口
-├── gateway/                      # 本地飞书 WebSocket 交互网关（卡片切换 + 追问）
-├── config/                       # 信源配置与配置模板（feeds.json / config.example.json）
-├── prompts/                      # AI Agent 编辑契约与早晚班 Prompt 模板
-├── docs/                         # 架构设计、飞书接入指南、JSON Schema 文档
-├── examples/                     # 三频道日报、周报 v2、AI 能力专题完整样例 JSON
-├── deploy/                       # cron 与 macOS launchd 部署模板
-├── scripts/                      # 一键 quickstart 与交互式 setup 向导
-└── tests/                        # 完整单元测试套件
+# 先 dry-run 核查体积与 Lint，再用 --skip-history 发一张测试卡（不污染去重库）
+python3 -m pigeon_post.send_daily_card --mode daily --dry-run --skip-history --input examples/tech-daily.json
+python3 -m pigeon_post.send_daily_card --mode daily --skip-history --input examples/tech-daily.json
 ```
 
----
+如果需要**单卡顶部三频道切换**或在飞书里直接对简报追问，可以在本机启动 [`gateway/gateway.py`](gateway/gateway.py)（走飞书 WebSocket 长连接，不需要公网 IP，说明见 [`gateway/README.md`](gateway/README.md)）。
 
-## 自定义与扩展
+## 常用目录和文档
 
-- **增删新闻源**：直接编辑 [`config/feeds.json`](config/feeds.json)（无需改代码），支持为 `tech` / `finance` / `geopolitics` 三个频道独立增减 RSS/Atom 源。
-- **可选本地数据源加速**：若本机已部署 [yarr](https://github.com/nkanaev/yarr) 或 [TrendRadar](https://github.com/sansan0/TrendRadar)，只需配置 `PIGEON_POST_YARR_DB` 或 `PIGEON_POST_TRENDRADAR_DIR`（或在 `config/config.json` 中填写路径），采集器会自动以只读模式接入。
-- **JSON 字段规范**：详见 [`docs/SCHEMA.md`](docs/SCHEMA.md)。
-- **架构原理**：详见 [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)。
+- [`config/feeds.json`](config/feeds.json)：增删三个频道的 RSS/Atom 订阅源，不用改 Python 代码。
+- [`prompts/WORKFLOW.md`](prompts/WORKFLOW.md) 与 [`prompts/morning-brief.md`](prompts/morning-brief.md)：定时 Agent 的写作规范和执行顺序。
+- [`docs/SCHEMA.md`](docs/SCHEMA.md)：日报 v4 和周报 v2 的 JSON 字段说明。
+- [`docs/CUSTOM_SINKS.md`](docs/CUSTOM_SINKS.md)：面向 Agent 的自定义下游接口契约。
+- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)：去重机制、词库过滤和 29 KB 压缩阶梯的技术细节。
+- [`deploy/`](deploy/)：`cron` 和 macOS `launchd` 配置模板。
 
----
+## 开源协议
 
-## 贡献与协议
-
-欢迎提交 Issue 和 Pull Request！请参阅 [`CONTRIBUTING.md`](CONTRIBUTING.md) 与 [`SECURITY.md`](SECURITY.md)。
-
-本项目基于 [MIT License](LICENSE) 开源。
+基于 [MIT License](LICENSE) 开源。欢迎提 Issue 或 PR（见 [`CONTRIBUTING.md`](CONTRIBUTING.md)）。

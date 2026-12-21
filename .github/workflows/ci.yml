@@ -28,9 +28,15 @@ jobs:
       - name: Run unit tests
         run: python -B -m unittest discover -s tests -v
 
-      - name: Verify offline demo & HTML/Card/DocxXML generation
+      - name: Verify offline demo, sinks, and HTML/Card/DocxXML generation
         run: |
           pigeon-post demo ./output
+          pigeon-post sinks
+          pigeon-post deliver --sink markdown --input examples/tech-daily.json --output ./output/demo.md
+          pigeon-post deliver --sink webhook --input examples/tech-daily.json --dry-run
+          pigeon-post deliver --sink slack --input examples/tech-daily.json --dry-run
+          pigeon-post deliver --sink telegram --input examples/tech-daily.json --dry-run
+          pigeon-post deliver --sink pigeon_post/sinks/custom_template.py --input examples/tech-daily.json --dry-run
           test -s ./output/demo-all-channels.html
           test -s ./output/demo-weekly-v2.html
           test -s ./output/demo-card-daily.json
@@ -38,6 +44,7 @@ jobs:
           test -s ./output/demo-card-geopolitics.json
           test -s ./output/demo-card-weekly.json
           test -s ./output/demo-feishu-doc.xml
+          test -s ./output/demo.md
 
       - name: Compile-check all Python files
-        run: python -m py_compile pigeon_post/*.py gateway/gateway.py scripts/*.py tests/*.py
+        run: python -m py_compile pigeon_post/*.py pigeon_post/sinks/*.py gateway/gateway.py scripts/*.py tests/*.py

@@ -2,6 +2,8 @@
 
 Subcommands:
   demo      Run zero-config offline demo (renders 3-channel HTML + dry-run cards & DocxXML)
+  sinks     List all built-in and custom downstream delivery sinks
+  deliver   Deliver or dry-run a brief JSON through any sink (`feishu`, `html`, `markdown`, `webhook`, `slack`, `telegram`, or `./my_sink.py`)
   collect   Run L1 multi-source news collector (tech / finance / geopolitics)
   rank      Run L2 deterministic ranker & quality guardrails
   fetch     Run L3 full-text evidence & HN/GitHub comment fetcher
@@ -15,6 +17,7 @@ Subcommands:
 
 from __future__ import annotations
 
+import argparse
 import json
 import sys
 import tempfile
@@ -25,7 +28,6 @@ from . import (
     collect_candidates,
     collect_weekly,
     config,
-    feishu,
     fetch_evidence,
     glossary,
     history,
@@ -33,6 +35,7 @@ from . import (
     render_feishu_doc,
     render_html,
     send_daily_card,
+    sinks,
 )
 
 
@@ -54,7 +57,6 @@ def _run_demo(argv: list[str]) -> int:
 
     print("=== Pigeon Post · Zero-Config Offline Demo ===\n")
 
-    # 1. Render switchable 3-channel interactive HTML reader
     payloads = [json.loads(p.read_text(encoding="utf-8")) for p in (tech_path, fin_path, geo_path)]
     for pl, ch in zip(payloads, ("tech", "finance", "geopolitics")):
         pl["channel"] = ch
@@ -63,14 +65,12 @@ def _run_demo(argv: list[str]) -> int:
     html_out.write_text(bundle_html, encoding="utf-8")
     print(f"[1/4] Interactive 3-channel HTML reader -> {html_out} ({len(bundle_html.encode('utf-8')):,} bytes)")
 
-    # 2. Render Weekly v2 HTML
     weekly_payload = json.loads(weekly_path.read_text(encoding="utf-8"))
     weekly_html = render_html.render_html(weekly_payload, channel="tech", filter_glossary=True)
     weekly_html_out = out_dir / "demo-weekly-v2.html"
     weekly_html_out.write_text(weekly_html, encoding="utf-8")
     print(f"[2/4] Interactive Weekly v2 HTML reader -> {weekly_html_out} ({len(weekly_html.encode('utf-8')):,} bytes)")
 
-    # 3. Dry-run Feishu Card 2.0 payloads (3 independent channels + 1 switchable card + weekly v2)
     with tempfile.TemporaryDirectory() as tmp:
         orig_db = history.DB
         history.DB = Path(tmp) / "demo.sqlite3"
@@ -90,7 +90,6 @@ def _run_demo(argv: list[str]) -> int:
         finally:
             history.DB = orig_db
 
-    # 4. Dry-run Feishu DocxXML
     doc_res = render_feishu_doc.create_feishu_doc(payloads[0], dry_run=True)
     xml_out = out_dir / "demo-feishu-doc.xml"
     xml_out.write_text(doc_res["xml"], encoding="utf-8")
@@ -98,6 +97,50 @@ def _run_demo(argv: list[str]) -> int:
 
     print(f"\nDone! Open {html_out} in your browser to inspect the interactive reader.")
     return 0
+
+
+def _run_sinks() -> int:
+    print(json.dumps(sinks.list_sinks(), ensure_ascii=False, indent=2))
+    return 0
+
+
+def _run_deliver(argv: list[str]) -> int:
+    parser = argparse.ArgumentParser(prog="pigeon-post deliver")
+    parser.add_argument("--sink", required=True, help="Sink name (feishu, html, markdown, webhook, slack, telegram) or path to custom .py sink")
+    parser.add_argument("--input", required=True, help="Path to brief JSON file")
+    parser.add_argument("--mode", choices=send_daily_card.EDITIONS, default="daily")
+    parser.add_argument("--channel", choices=("tech", "finance", "geopolitics"), default=None)
+    parser.add_argument("--idempotency-key", default="")
+    parser.add_argument("--output", type=Path, default=None, help="Output file path for file-based sinks (html, markdown)")
+    parser.add_argument("--dry-run", action="store_true", help="Render and preview without live delivery")
+    parser.add_argument("--skip-history", action="store_true")
+    parser.add_argument("--option", action="append", default=[], help="Extra sink option as key=value (repeatable)")
+    args = parser.parse_args(argv)
+
+    payload = json.loads(Path(args.input).read_text(encoding="utf-8"))
+    if isinstance(payload, dict) and isinstance(payload.get("payload"), dict):
+        payload = payload["payload"]
+    channel = args.channel or cards.resolve_channel(payload)
+    opts: dict[str, str] = {}
+    for pair in args.option:
+        if "=" in pair:
+            k, v = pair.split("=", 1)
+            opts[k.strip()] = v.strip()
+
+    sink = sinks.get_sink(args.sink)
+    ctx = sinks.SinkContext(
+        mode=args.mode,
+        channel=channel,
+        date=str(payload.get("date") or ""),
+        idempotency_key=args.idempotency_key,
+        output_path=args.output,
+        dry_run=args.dry_run,
+        skip_history=args.skip_history,
+        options=opts,
+    )
+    result = sink.deliver(payload, ctx)
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+    return 0 if result.get("ok", True) else 1
 
 
 def _delegate(func, argv: list[str]) -> int:
@@ -119,6 +162,10 @@ def main(argv: list[str] | None = None) -> int:
     cmd, rest = args[0], args[1:]
     if cmd == "demo":
         return _run_demo(rest)
+    if cmd == "sinks":
+        return _run_sinks()
+    if cmd == "deliver":
+        return _run_deliver(rest)
     if cmd == "collect":
         return collect_candidates.main(rest)
     if cmd == "rank":
