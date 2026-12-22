@@ -44,3 +44,4 @@ Pigeon Post is a Python 3.9+ standard-library pipeline that turns raw RSS/API fe
   pigeon-post deliver --sink ./path/to/sink.py --input examples/tech-daily.json --dry-run
   ```
 - Before finishing any change, run `python3 -B -m unittest discover -s tests -v`.
+- Never push directly to `main`; create a `dev-<topic>` (or `feat/<topic>` / `fix/<topic>`) branch and open a PR into `main` so CI runs cleanly.

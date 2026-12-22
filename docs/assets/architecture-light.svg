@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 520" width="1160" height="520">
+  <defs>
+    <pattern id="pp-arch-dots-light" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.9" fill="#64748b" fill-opacity="0.16"/>
+    </pattern>
+    <marker id="ppa-em-l" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="ppa-bl-l" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#64748b"/>
+    </marker>
+    <marker id="ppa-am-l" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+  </defs>
+
+  <rect width="1160" height="520" rx="16" fill="#f8fafc"/>
+  <rect width="1160" height="520" rx="16" fill="url(#pp-arch-dots-light)"/>
+  <rect x="0.75" y="0.75" width="1158.5" height="518.5" rx="15.5" fill="none" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <text x="36" y="42" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="14" font-weight="600" fill="#475569" letter-spacing="1.2">PIGEON POST PIPELINE · DETERMINISTIC PLUMBING + AGENT SYNTHESIS</text>
+  <text x="1124" y="42" text-anchor="end" font-family="ui-monospace, monospace" font-size="12" fill="#64748b">L1 Collect → L2-L3 Verify → L4 Guard → Sinks</text>
+
+  <!-- L1 -->
+  <rect x="32" y="66" width="236" height="378" rx="12" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.4"/>
+  <rect x="48" y="82" width="128" height="22" rx="6" fill="#ecfdf5"/>
+  <text x="112" y="97" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="11" font-weight="700" fill="#047857" letter-spacing="0.8">L1 · COLLECT</text>
+
+  <g transform="translate(48, 120)">
+    <rect width="204" height="84" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>
+    <text x="14" y="26" font-family="-apple-system, sans-serif" font-size="13.5" font-weight="600" fill="#0f172a">Built-in Public Feeds</text>
+    <text x="14" y="46" font-family="-apple-system, sans-serif" font-size="11.5" fill="#475569">Tech · Finance · Geopolitics</text>
+    <text x="14" y="64" font-family="ui-monospace, monospace" font-size="10.5" fill="#059669">config/feeds.json (36 RSS)</text>
+  </g>
+  <g transform="translate(48, 220)">
+    <rect width="204" height="84" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>
+    <text x="14" y="26" font-family="-apple-system, sans-serif" font-size="13.5" font-weight="600" fill="#0f172a">Live Community Signals</text>
+    <text x="14" y="46" font-family="-apple-system, sans-serif" font-size="11.5" fill="#475569">GitHub · YC · HN Algolia</text>
+    <text x="14" y="64" font-family="ui-monospace, monospace" font-size="10.5" fill="#059669">collect_candidates.py</text>
+  </g>
+  <g transform="translate(48, 320)">
+    <rect width="204" height="96" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-dasharray="4 3" stroke-width="1.2"/>
+    <text x="14" y="26" font-family="-apple-system, sans-serif" font-size="13.5" font-weight="600" fill="#0f172a">Optional Local Sources</text>
+    <text x="14" y="46" font-family="-apple-system, sans-serif" font-size="11.5" fill="#475569">Read-only SQLite adapters</text>
+    <text x="14" y="64" font-family="-apple-system, sans-serif" font-size="11.5" fill="#475569">for yarr &amp; TrendRadar</text>
+    <text x="14" y="82" font-family="ui-monospace, monospace" font-size="10.5" fill="#64748b">auto-detected if present</text>
+  </g>
+
+  <!-- L2-L3 -->
+  <rect x="314" y="66" width="252" height="378" rx="12" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.4"/>
+  <rect x="330" y="82" width="164" height="22" rx="6" fill="#eff6ff"/>
+  <text x="412" y="97" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="11" font-weight="700" fill="#1d4ed8" letter-spacing="0.8">L2-L3 · VERIFY</text>
+
+  <g transform="translate(330, 120)">
+    <rect width="220" height="92" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>
+    <text x="14" y="26" font-family="-apple-system, sans-serif" font-size="13.5" font-weight="600" fill="#0f172a">Deterministic Ranker</text>
+    <text x="14" y="46" font-family="-apple-system, sans-serif" font-size="11.5" fill="#475569">Authority score + G1 demo</text>
+    <text x="14" y="62" font-family="-apple-system, sans-serif" font-size="11.5" fill="#475569">guardrail + signal badges</text>
+    <text x="14" y="80" font-family="ui-monospace, monospace" font-size="10.5" fill="#2563eb">ranker.py</text>
+  </g>
+  <g transform="translate(330, 228)">
+    <rect width="220" height="92" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>
+    <text x="14" y="26" font-family="-apple-system, sans-serif" font-size="13.5" font-weight="600" fill="#0f172a">Evidence Extractor</text>
+    <text x="14" y="46" font-family="-apple-system, sans-serif" font-size="11.5" fill="#475569">Primary full-text + GitHub</text>
+    <text x="14" y="62" font-family="-apple-system, sans-serif" font-size="11.5" fill="#475569">README + HN skeptics</text>
+    <text x="14" y="80" font-family="ui-monospace, monospace" font-size="10.5" fill="#2563eb">fetch_evidence.py</text>
+  </g>
+  <g transform="translate(330, 336)">
+    <rect width="220" height="80" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>
+    <text x="14" y="26" font-family="-apple-system, sans-serif" font-size="13.5" font-weight="600" fill="#0f172a">Weekly Aggregator</text>
+    <text x="14" y="46" font-family="-apple-system, sans-serif" font-size="11.5" fill="#475569">7-day cross-channel dossier</text>
+    <text x="14" y="64" font-family="ui-monospace, monospace" font-size="10.5" fill="#2563eb">collect_weekly.py</text>
+  </g>
+
+  <!-- L4 -->
+  <rect x="612" y="66" width="240" height="378" rx="12" fill="#ffffff" stroke="#ddd6fe" stroke-width="1.4"/>
+  <rect x="628" y="82" width="160" height="22" rx="6" fill="#f5f3ff"/>
+  <text x="708" y="97" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="11" font-weight="700" fill="#6d28d9" letter-spacing="0.8">L4 · EDIT &amp; GUARD</text>
+
+  <g transform="translate(628, 120)">
+    <rect width="208" height="88" rx="10" fill="#faf5ff" stroke="#ddd6fe" stroke-width="1.2"/>
+    <text x="14" y="26" font-family="-apple-system, sans-serif" font-size="13.5" font-weight="600" fill="#0f172a">Any AI Agent</text>
+    <text x="14" y="46" font-family="-apple-system, sans-serif" font-size="11.5" fill="#475569">Claude · Codex · Gemini</text>
+    <text x="14" y="64" font-family="ui-monospace, monospace" font-size="10.5" fill="#6d28d9">prompts/WORKFLOW.md</text>
+  </g>
+  <g transform="translate(628, 224)">
+    <rect width="208" height="92" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>
+    <text x="14" y="26" font-family="-apple-system, sans-serif" font-size="13.5" font-weight="600" fill="#0f172a">30-Day Isolated Dedup</text>
+    <text x="14" y="46" font-family="-apple-system, sans-serif" font-size="11.5" fill="#475569">Per-channel SQLite slots +</text>
+    <text x="14" y="62" font-family="-apple-system, sans-serif" font-size="11.5" fill="#475569">dangling-subject linter</text>
+    <text x="14" y="80" font-family="ui-monospace, monospace" font-size="10.5" fill="#6d28d9">history.py</text>
+  </g>
+  <g transform="translate(628, 332)">
+    <rect width="208" height="84" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>
+    <text x="14" y="26" font-family="-apple-system, sans-serif" font-size="13.5" font-weight="600" fill="#0f172a">Persistent Glossary</text>
+    <text x="14" y="46" font-family="-apple-system, sans-serif" font-size="11.5" fill="#475569">Drops common &amp; seen terms</text>
+    <text x="14" y="64" font-family="ui-monospace, monospace" font-size="10.5" fill="#6d28d9">glossary.py</text>
+  </g>
+
+  <!-- Sinks -->
+  <rect x="898" y="66" width="230" height="378" rx="12" fill="#ffffff" stroke="#fde68a" stroke-width="1.4"/>
+  <rect x="914" y="82" width="166" height="22" rx="6" fill="#fffbeb"/>
+  <text x="997" y="97" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="11" font-weight="700" fill="#b45309" letter-spacing="0.8">PLUGGABLE SINKS</text>
+
+  <g transform="translate(914, 120)">
+    <rect width="198" height="70" rx="10" fill="#fffbeb" stroke="#fde68a" stroke-width="1.2"/>
+    <text x="14" y="25" font-family="-apple-system, sans-serif" font-size="13" font-weight="600" fill="#0f172a">Feishu / Lark</text>
+    <text x="14" y="44" font-family="-apple-system, sans-serif" font-size="11" fill="#475569">Card 2.0 · Switcher · Docs</text>
+    <text x="14" y="60" font-family="ui-monospace, monospace" font-size="10" fill="#b45309">&lt;=29KB + WebSocket GW</text>
+  </g>
+  <g transform="translate(914, 202)">
+    <rect width="198" height="64" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>
+    <text x="14" y="24" font-family="-apple-system, sans-serif" font-size="13" font-weight="600" fill="#0f172a">Interactive HTML</text>
+    <text x="14" y="44" font-family="-apple-system, sans-serif" font-size="11" fill="#475569">Zero-CDN 3-channel reader</text>
+  </g>
+  <g transform="translate(914, 278)">
+    <rect width="198" height="64" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>
+    <text x="14" y="24" font-family="-apple-system, sans-serif" font-size="13" font-weight="600" fill="#0f172a">Markdown &amp; Webhook</text>
+    <text x="14" y="44" font-family="-apple-system, sans-serif" font-size="11" fill="#475569">Obsidian · n8n · Discord</text>
+  </g>
+  <g transform="translate(914, 354)">
+    <rect width="198" height="64" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-dasharray="4 3" stroke-opacity="0.65" stroke-width="1.2"/>
+    <text x="14" y="24" font-family="-apple-system, sans-serif" font-size="13" font-weight="600" fill="#92400e">Agent Custom Sinks</text>
+    <text x="14" y="44" font-family="ui-monospace, monospace" font-size="10.5" fill="#b45309">--sink slack|tg|./my.py</text>
+  </g>
+
+  <line x1="268" y1="162" x2="310" y2="162" stroke="#059669" stroke-width="1.8" marker-end="url(#ppa-em-l)"/>
+  <line x1="268" y1="262" x2="310" y2="262" stroke="#059669" stroke-width="1.8" marker-end="url(#ppa-em-l)"/>
+  <line x1="566" y1="166" x2="608" y2="166" stroke="#64748b" stroke-width="1.8" marker-end="url(#ppa-bl-l)"/>
+  <line x1="566" y1="274" x2="608" y2="274" stroke="#64748b" stroke-width="1.8" marker-end="url(#ppa-bl-l)"/>
+  <line x1="852" y1="156" x2="894" y2="156" stroke="#d97706" stroke-width="1.8" marker-end="url(#ppa-am-l)"/>
+  <line x1="852" y1="310" x2="894" y2="310" stroke="#d97706" stroke-width="1.8" marker-end="url(#ppa-am-l)"/>
+
+  <rect x="32" y="462" width="1096" height="36" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="580" y="484" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11.5" fill="#475569">Zero Mandatory Python Deps  ·  Idempotent Send + Readback Check  ·  Agent-Extensible Sink Contract</text>
+</svg>

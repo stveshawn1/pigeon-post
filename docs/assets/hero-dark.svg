@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" width="1200" height="280">
+  <defs>
+    <pattern id="pp-dots-dark" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#94a3b8" fill-opacity="0.14"/>
+    </pattern>
+    <radialGradient id="pp-g1" cx="20%" cy="28%" r="55%">
+      <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#090d16" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="pp-g2" cx="84%" cy="72%" r="50%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#090d16" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="pp-wing" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="55%" stop-color="#60a5fa"/>
+      <stop offset="100%" stop-color="#a78bfa"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="280" rx="18" fill="#090d16"/>
+  <rect width="1200" height="280" rx="18" fill="url(#pp-dots-dark)"/>
+  <rect width="1200" height="280" rx="18" fill="url(#pp-g1)"/>
+  <rect width="1200" height="280" rx="18" fill="url(#pp-g2)"/>
+  <rect x="0.75" y="0.75" width="1198.5" height="278.5" rx="17.5" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+
+  <!-- Origami Carrier Pigeon Emblem -->
+  <g transform="translate(86, 86)">
+    <rect width="84" height="84" rx="20" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+    <path d="M18 52 L44 22 L66 30 L50 44 L62 56 L38 50 L24 62 Z" fill="url(#pp-wing)" fill-opacity="0.92"/>
+    <path d="M44 22 L50 44 L38 50 Z" fill="#0f172a" fill-opacity="0.28"/>
+    <circle cx="57" cy="29" r="2.2" fill="#090d16"/>
+  </g>
+
+  <text x="198" y="122" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="46" font-weight="700" fill="#f8fafc" letter-spacing="-1">Pigeon Post</text>
+  <text x="480" y="120" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="22" font-weight="500" fill="#64748b">飞鸽传书</text>
+
+  <text x="198" y="160" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="18.5" fill="#cbd5e1">Deterministic news collection, source verification, and pluggable brief delivery.</text>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Inter', monospace" font-size="12.5" font-weight="500">
+    <rect x="198" y="186" width="132" height="30" rx="8" fill="#064e3b" fill-opacity="0.45" stroke="#10b981" stroke-opacity="0.4"/>
+    <text x="264" y="205" text-anchor="middle" fill="#6ee7b7">36 Public Feeds</text>
+
+    <rect x="342" y="186" width="146" height="30" rx="8" fill="#1e3a8a" fill-opacity="0.45" stroke="#3b82f6" stroke-opacity="0.45"/>
+    <text x="415" y="205" text-anchor="middle" fill="#93c5fd">30-Day Dedup</text>
+
+    <rect x="500" y="186" width="150" height="30" rx="8" fill="#3b0764" fill-opacity="0.5" stroke="#8b5cf6" stroke-opacity="0.45"/>
+    <text x="575" y="205" text-anchor="middle" fill="#d8b4fe">Feishu Card 2.0</text>
+
+    <rect x="662" y="186" width="156" height="30" rx="8" fill="#78350f" fill-opacity="0.45" stroke="#f59e0b" stroke-opacity="0.45"/>
+    <text x="740" y="205" text-anchor="middle" fill="#fcd34d">Pluggable Sinks</text>
+
+    <rect x="830" y="186" width="136" height="30" rx="8" fill="#1e293b" stroke="#475569" stroke-opacity="0.6"/>
+    <text x="898" y="205" text-anchor="middle" fill="#cbd5e1">Python stdlib</text>
+  </g>
+</svg>

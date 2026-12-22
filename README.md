@@ -1,11 +1,26 @@
-# Pigeon Post (飞鸽传书)
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/hero-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="docs/assets/hero-light.svg">
+    <img alt="Pigeon Post 飞鸽传书 — 多源新闻采集、原件核证与可插拔简报投递" src="docs/assets/hero-light.svg" width="100%">
+  </picture>
 
-[![CI](https://github.com/stveshawn1/pigeon-post/actions/workflows/ci.yml/badge.svg)](https://github.com/stveshawn1/pigeon-post/actions/workflows/ci.yml)
-[![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue.svg)](https://www.python.org/downloads/)
-[![Dependencies: stdlib](https://img.shields.io/badge/dependencies-stdlib%20only-brightgreen.svg)](#30-秒本地试用)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+  <p>
+    <a href="https://github.com/stveshawn1/pigeon-post/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/stveshawn1/pigeon-post/ci.yml?branch=main&style=flat-square&label=CI" alt="CI"></a>
+    <img src="https://img.shields.io/badge/python-3.9%2B-3776ab?style=flat-square" alt="Python 3.9+">
+    <img src="https://img.shields.io/badge/dependencies-stdlib%20only-10b981?style=flat-square" alt="Python stdlib only">
+    <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue?style=flat-square" alt="MIT License"></a>
+  </p>
 
-[English](README_EN.md) | **简体中文** | [给 AI Agent 看的入口 (AGENTS.md)](AGENTS.md)
+  <p>
+    <a href="#效果预览">效果预览</a> ·
+    <a href="#流水线架构">架构图</a> ·
+    <a href="#30-秒本地试用不需要任何账号或-api-key">30 秒试用</a> ·
+    <a href="#多下游投递与-agent-自定义口子">自定义下游</a> ·
+    <a href="AGENTS.md">AGENTS.md</a> ·
+    <a href="README_EN.md">English</a>
+  </p>
+</div>
 
 大多数用大模型做的新闻机器人有两个老毛病：纯脚本抓出来是一堆没法读的链接列表；全交给模型自由发挥，过两天就开始重复报昨天的旧闻、把个人小 Demo 顶上头条、编造数据，或者把飞书卡片撑破 30 KB 限制。
 
@@ -65,44 +80,15 @@ python3 -m pigeon_post.collect_candidates --channel tech --direct-rss \
 
 把 `--channel tech` 换成 `finance` 或 `geopolitics` 就能采另外两个频道。如果你所在网络需要代理，设置 `export PIGEON_POST_PROXY=http://127.0.0.1:7890`（或标准 `HTTPS_PROXY`），脚本会先直连，失败时再回退代理。
 
-## 流水线怎么工作
+## 流水线架构
 
-```mermaid
-flowchart LR
-    subgraph L1["L1 采集 (collect_candidates.py)"]
-        RSS["内置 RSS (config/feeds.json)"]
-        LIVE["GitHub Trending / YC / HN"]
-        OPT["可选本地源 (yarr / TrendRadar)"]
-    end
-
-    subgraph L23["L2-L3 排序与核证"]
-        RANK["ranker.py (打分 + Demo 降权)"]
-        EVID["fetch_evidence.py (正文 + 反例评论)"]
-    end
-
-    subgraph L4["L4 写作与质检"]
-        AGENT["AI Agent (prompts/WORKFLOW.md)"]
-        GUARD["history.py + glossary.py (30天去重 + 词库过滤)"]
-    end
-
-    subgraph SINKS["可插拔下游 (pigeon_post/sinks/)"]
-        FEISHU["feishu (Card 2.0 / 云文档)"]
-        HTML["html (单文件阅读器)"]
-        MD["markdown (Obsidian / 邮件 / 管道)"]
-        HOOK["webhook (n8n / Discord / 企微)"]
-        CUSTOM["slack / telegram 占位 + 自定义 .py"]
-    end
-
-    RSS --> RANK
-    LIVE --> RANK
-    OPT -.可选.-> RANK
-    RANK --> EVID --> AGENT --> GUARD
-    GUARD --> FEISHU
-    GUARD --> HTML
-    GUARD --> MD
-    GUARD --> HOOK
-    GUARD --> CUSTOM
-```
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/architecture-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="docs/assets/architecture-light.svg">
+    <img alt="Pigeon Post Pipeline Architecture" src="docs/assets/architecture-light.svg" width="100%">
+  </picture>
+</p>
 
 几个实际跑下来最管用的细节：
 
@@ -141,29 +127,28 @@ python3 -m pigeon_post.cli deliver --sink slack --input examples/tech-daily.json
 
 ## 接入飞书（可选，约 5 分钟）
 
-完整权限清单和截图步骤见 [`docs/FEISHU_SETUP.md`](docs/FEISHU_SETUP.md)：
+完整权限清单和配置步骤见 [`docs/FEISHU_SETUP.md`](docs/FEISHU_SETUP.md)：
 
 ```bash
 npm install -g @larksuiteoapi/lark-cli
 LARKSUITE_CLI_CONFIG_DIR=~/.config/pigeon-post lark-cli config init
 python3 scripts/setup_feishu.py
 
-# 先 dry-run 核查体积与 Lint，再用 --skip-history 发一张测试卡（不污染去重库）
 python3 -m pigeon_post.send_daily_card --mode daily --dry-run --skip-history --input examples/tech-daily.json
 python3 -m pigeon_post.send_daily_card --mode daily --skip-history --input examples/tech-daily.json
 ```
 
-如果需要**单卡顶部三频道切换**或在飞书里直接对简报追问，可以在本机启动 [`gateway/gateway.py`](gateway/gateway.py)（走飞书 WebSocket 长连接，不需要公网 IP，说明见 [`gateway/README.md`](gateway/README.md)）。
+如果需要单卡顶部三频道切换或在飞书里直接对简报追问，可以在本机启动 [`gateway/gateway.py`](gateway/gateway.py)（走飞书 WebSocket 长连接，不需要公网 IP，说明见 [`gateway/README.md`](gateway/README.md)）。
 
-## 常用目录和文档
+## 文档与协作规范
 
-- [`config/feeds.json`](config/feeds.json)：增删三个频道的 RSS/Atom 订阅源，不用改 Python 代码。
+- [`config/feeds.json`](config/feeds.json)：增删三个频道的 RSS/Atom 订阅源。
 - [`prompts/WORKFLOW.md`](prompts/WORKFLOW.md) 与 [`prompts/morning-brief.md`](prompts/morning-brief.md)：定时 Agent 的写作规范和执行顺序。
 - [`docs/SCHEMA.md`](docs/SCHEMA.md)：日报 v4 和周报 v2 的 JSON 字段说明。
 - [`docs/CUSTOM_SINKS.md`](docs/CUSTOM_SINKS.md)：面向 Agent 的自定义下游接口契约。
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)：去重机制、词库过滤和 29 KB 压缩阶梯的技术细节。
-- [`deploy/`](deploy/)：`cron` 和 macOS `launchd` 配置模板。
+- [`CONTRIBUTING.md`](CONTRIBUTING.md)：分支保护（`main`）、`dev-*` / `feat/*` 开发流与发版规范。
 
 ## 开源协议
 
-基于 [MIT License](LICENSE) 开源。欢迎提 Issue 或 PR（见 [`CONTRIBUTING.md`](CONTRIBUTING.md)）。
+基于 [MIT License](LICENSE) 开源。

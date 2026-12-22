@@ -1,11 +1,26 @@
-# Pigeon Post
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/hero-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="docs/assets/hero-light.svg">
+    <img alt="Pigeon Post — Deterministic news collection, source verification, and pluggable brief delivery" src="docs/assets/hero-light.svg" width="100%">
+  </picture>
 
-[![CI](https://github.com/stveshawn1/pigeon-post/actions/workflows/ci.yml/badge.svg)](https://github.com/stveshawn1/pigeon-post/actions/workflows/ci.yml)
-[![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue.svg)](https://www.python.org/downloads/)
-[![Dependencies: stdlib](https://img.shields.io/badge/dependencies-stdlib%20only-brightgreen.svg)](#30-second-local-demo)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+  <p>
+    <a href="https://github.com/stveshawn1/pigeon-post/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/stveshawn1/pigeon-post/ci.yml?branch=main&style=flat-square&label=CI" alt="CI"></a>
+    <img src="https://img.shields.io/badge/python-3.9%2B-3776ab?style=flat-square" alt="Python 3.9+">
+    <img src="https://img.shields.io/badge/dependencies-stdlib%20only-10b981?style=flat-square" alt="Python stdlib only">
+    <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue?style=flat-square" alt="MIT License"></a>
+  </p>
 
-**English** | [简体中文](README.md) | [Agent Entrypoint (AGENTS.md)](AGENTS.md)
+  <p>
+    <a href="#output-previews">Previews</a> ·
+    <a href="#architecture">Architecture</a> ·
+    <a href="#30-second-local-demo">Quick Start</a> ·
+    <a href="#pluggable-downstream-sinks">Sinks</a> ·
+    <a href="AGENTS.md">AGENTS.md</a> ·
+    <a href="README.md">简体中文</a>
+  </p>
+</div>
 
 LLM news bots usually break in one of two ways. Pure scripts dump noisy link lists nobody reads. Pure agents re-report yesterday's stories under new headlines, hallucinate traction numbers, or blow past chat card size limits.
 
@@ -37,7 +52,7 @@ Clone and install pigeon-post locally, run the offline demo so I can inspect the
 and then wire it to [Feishu / Markdown / Webhook / Slack / Telegram].
 ```
 
-## 30-second local demo (no accounts or API keys)
+## 30-second local demo
 
 ```bash
 git clone https://github.com/stveshawn1/pigeon-post.git
@@ -59,6 +74,16 @@ python3 -m pigeon_post.collect_candidates --channel tech --direct-rss \
   | python3 -m pigeon_post.ranker --channel tech \
   | python3 -m pigeon_post.fetch_evidence --top 8 --output ./output/tech-evidence.json
 ```
+
+## Architecture
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/architecture-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="docs/assets/architecture-light.svg">
+    <img alt="Pigeon Post Pipeline Architecture" src="docs/assets/architecture-light.svg" width="100%">
+  </picture>
+</p>
 
 ## Pluggable downstream sinks
 
@@ -110,7 +135,7 @@ For in-place single-card channel switching and brief follow-up Q&A over WebSocke
 - [`docs/SCHEMA.md`](docs/SCHEMA.md)
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
 - [`docs/FEISHU_SETUP.md`](docs/FEISHU_SETUP.md)
-- [`prompts/WORKFLOW.md`](prompts/WORKFLOW.md)
+- [`CONTRIBUTING.md`](CONTRIBUTING.md)
 
 ## License
 
